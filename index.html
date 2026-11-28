@@ -386,7 +386,7 @@ body:not(.rd) #dbar,#dbar.gone{opacity:0;transform:translateY(8px);pointer-event
 #hints .ht{pointer-events:none}
 body.hinting #toast{display:none!important}
 .setsec{border-top:1px solid var(--line);margin:20px 0 0;padding-top:16px}
-.setsec h3{font:600 26px/1.12 var(--disp);color:#16120a;margin:0 0 8px}
+.setsec h3,.vsec h3{font:600 26px/1.12 var(--disp);color:#16120a;margin:0 0 8px}
 .setsec .mt2{font-size:16px;line-height:1.5;margin:0 0 12px;color:#2b2315}
 .msheet .fld,.setsec .fld{width:100%;font:400 16px/1.4 var(--ui);padding:11px 15px;margin:0 0 10px;border:1.5px solid #c9ba96;border-radius:12px;background:#fcf8ee;color:var(--ink);box-shadow:inset 0 1px 2px rgba(33,27,16,.08);transition:border-color .2s,background .2s,box-shadow .2s}
 .msheet .fld::placeholder,.setsec .fld::placeholder{color:#75684e;opacity:1}
@@ -678,7 +678,7 @@ body.mobst #actw .cam svg,body.mobst .wact .cam svg{width:var(--bicon);height:va
 body.mobst #actw .cam.svb,body.mobst .wact .cam.svb,body.mobst #actw .cam.ok{background:#1c7d43;color:#fff;border-color:rgba(255,255,255,.30)}
 body.mobst #actw .cam.fvb.on{color:#f2d649}
 body.mobst #actw .cam.fvb.on svg{fill:currentColor}
-body.mobst #actw .cam[disabled],body.mobst .wact .cam[disabled]{opacity:1;background:rgba(24,24,24,.65);color:rgba(239,230,207,.28);border-color:rgba(243,234,210,.12);box-shadow:0 2px 8px rgba(0,0,0,.24);cursor:default}
+body.mobst #actw .cam[disabled],body.mobst .wact .cam[disabled]{opacity:1;background:rgba(24,24,24,.92);color:rgba(239,230,207,.28);border-color:rgba(243,234,210,.24);box-shadow:0 4px 14px rgba(0,0,0,.42),0 1px 4px rgba(0,0,0,.28);cursor:default}
 body.mobst #actw .cam[disabled]:active,body.mobst .wact .cam[disabled]:active{transform:none!important}
 @media (hover:hover){
   body.mobst #actw .cam:not([disabled]):not(.svb):not(.ok):hover,body.mobst .wact .cam:not([disabled]):not(.svb):hover{background:rgba(36,36,36,.95)}
@@ -760,7 +760,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="28.11.2026 22:43";
+var BUILD="28.11.2026 22:58";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
