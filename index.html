@@ -760,7 +760,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="29.11.2026 04:23";
+var BUILD="29.11.2026 17:24";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -2308,9 +2308,25 @@ function strictRe(tokens,T){
     if(T&&T.m!=="o"&&i===tokens.length-1)return esc(w)+(T.m==="w"?"(?![а-яa-z0-9])":esc(T.ch));
     return /^\d+$/.test(w)||w.length<4?esc(w)+"(?![а-яa-z0-9])":esc(strictStem(w))+"[а-яa-z0-9]*"}).join("[^а-яa-z0-9]+"));
 }
+function isList(q,tl){
+  // «список слов»: два и больше ключевых слова, из прочих только союз «и»; точка и другие знаки в конце означают поиск фразы, запятая нет (список ещё набирается)
+  return q.words.length>1&&(tl.m!=="p"||tl.ch===",")&&q.all.every(function(w){return w==="и"||q.words.indexOf(w)>=0});
+}
+function daysWord(n){var a=n%10,b=n%100;return a===1&&b!==11?"день":a>1&&a<5&&(b<12||b>14)?"дня":"дней"}
+function wordCounts(raw,q){
+  // сколько дней содержит каждое слово по отдельности (с теми же фильтрами даты); слово показывается так, как набрано
+  var f=q.f,low=norm(raw),seen={};
+  return q.words.filter(function(w){if(seen[w])return false;seen[w]=1;return true}).map(function(w){
+    var st=stem(w),n=0,at=wordStart(low,w);
+    DAYS.forEach(function(d){if((!f.y||d.y===f.y)&&(!f.m||d.m===f.m)&&(!f.d||d.dd===f.d)&&wordStart(d.n,st)>=0)n++});
+    return {w:at<0?w:raw.slice(at,at+w.length),n:n};
+  });
+}
 function search(raw){
   var q=parseQuery(raw),f=q.f,stems=q.words.map(stem);
-  var tl=tailInfo(raw),lt=q.all[q.all.length-1],T=tl.m!=="o"&&lt?tl:null,multi=q.all.length>1;
+  var tl=tailInfo(raw),list=isList(q,tl);
+  if(list&&tl.m==="p"){raw=raw.replace(/[\s,]+$/,"");tl={m:"o"}}
+  var lt=q.all[q.all.length-1],T=tl.m!=="o"&&lt?tl:null,multi=q.all.length>1;
   var TL=T&&q.words.indexOf(lt)>=0?T:null,tre=TL?new RegExp("(?<![а-яa-z0-9])"+lt.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(TL.m==="w"?"(?![а-яa-z0-9])":TL.ch.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))):null;
   HLT=TL?{m:TL.m,ch:TL.ch,tok:lt,stem:stem(lt)}:null;
   var strict=[],relaxed=[],loose=[],sre=q.all.length>=1&&(multi||!stems.length||T)?strictRe(q.all,T):null,pre=stems.length>1?phraseRe(stems):null;
@@ -2318,6 +2334,7 @@ function search(raw){
     var d=DAYS[i];
     if(f.y&&d.y!==f.y)continue;if(f.m&&d.m!==f.m)continue;if(f.d&&d.dd!==f.d)continue;
     var m;
+    if(list&&tre&&!tre.test(d.n))continue;
     if(sre&&(m=sre.exec(d.n))){strict.push({d:d,pos:m.index,ex:0,i:i});continue}
     if(!stems.length&&sre)continue;   // только короткие слова: ищется точное сочетание
     if(tre&&!tre.test(d.n))continue;   // запрос закончен пробелом или знаком: последнее слово должно быть точным
@@ -2335,11 +2352,34 @@ function search(raw){
   }
   // сначала дни, где все слова запроса стоят подряд; если таких нет, где ключевые слова рядом (короткие пропущены); потом где слова по отдельности
   var res=strict,alt=[],noPhrase=false;
+  var byOrder=function(a,b){return a.ex-b.ex||a.i-b.i};
+  if(list){
+    // все дни, где есть каждое слово: сначала где слова подряд, затем рядом, затем в любом месте дня
+    res=[].concat(strict.sort(byOrder),relaxed.sort(byOrder),loose.sort(byOrder));
+    return {res:res,f:f,stems:stems,hls:stems,hasAll:true,loose:false,alt:[],noPhrase:false,list:true,counts:res.length?null:wordCounts(raw,q)};
+  }
   if(!res.length&&relaxed.length)res=relaxed;
   else if(!res.length&&((sre&&!(T&&!multi&&stems.length))||pre)){alt=loose;res=[];noPhrase=true}   // сочетания нет: раздельные слова показываются только по просьбе
   else if(!res.length)res=loose;
   if(stems.length){res.sort(function(a,b){return a.ex-b.ex||a.i-b.i});alt.sort(function(a,b){return a.ex-b.ex||a.i-b.i})}
   return {res:res,f:f,stems:stems,hls:stems.length?stems:q.all,hasAll:q.all.length>0,loose:false,alt:alt,noPhrase:noPhrase};
+}
+function listSnippet(r,stems){
+  // куски вокруг первого вхождения каждого слова в порядке текста; близкие объединяются
+  var t=r.d.t,at=stems.map(function(s){var m=wordRe([s]).exec(r.d.n);return m?m.index+m[1].length:-1}).filter(function(p){return p>=0}).sort(function(a,b){return a-b});
+  var side=at.length>2?45:60,cut=[];
+  at.forEach(function(p){
+    var a=Math.max(0,p-side),b=Math.min(t.length,p+side+30),last=cut[cut.length-1];
+    if(last&&a<=last[1]+20)last[1]=Math.max(last[1],b);else cut.push([a,b,p]);
+  });
+  var h="",end=0;
+  cut.forEach(function(c,i){
+    var a=c[0],b=c[1],sp;
+    if(a>0){sp=t.indexOf(" ",a);if(sp>=0&&sp<c[2])a=sp+1}
+    if(b<t.length){sp=t.lastIndexOf(" ",b);if(sp>c[2]+15)b=sp}
+    h+=(a>0?(i?" ":"")+"… ":"")+hl(t.slice(a,b).replace(/\s*\n\s*/g," "),stems);end=b;
+  });
+  return h+(end<t.length?" …":"");
 }
 function snippet(r,stems){
   var t=r.d.t,pos=r.pos<0?0:r.pos;
@@ -2360,6 +2400,7 @@ function resultsHtml(R){
   }else if(!R.res.length){
     if(f.y&&f.m&&f.d&&!R.stems.length)h+='<div class="empty">В этот день записи нет.</div>';
     else h+='<div class="empty">'+(R.none?"Короткие и служебные слова не ищутся.":"Ничего не нашлось.")+'</div>';
+    if(R.counts)h+='<div class="empty" id="bywords">По отдельности: '+R.counts.map(function(c){return esc(c.w)+" "+c.n+" "+daysWord(c.n)}).join(", ")+'.</div>';
   }else if(R.fav){
     var groups=[],cur=null;
     R.res.forEach(function(r,i){
@@ -2379,7 +2420,7 @@ function resultsHtml(R){
     h+='<div class="fvhint">Убрать из избранного: открой день и нажми звёздочку. Чтобы убрать фразу, выдели в ней слово и нажми звёздочку.</div>';
   }else{
     R.res.slice(0,shown).forEach(function(r,i){
-      h+='<button class="res" data-i="'+i+'"><div class="dt">'+r.d.dd+" "+(MONTHS[r.d.m-1]||"")+" "+r.d.y+'</div><div class="snip">'+snippet(r,R.hls||R.stems)+'</div></button>';
+      h+='<button class="res" data-i="'+i+'"><div class="dt">'+r.d.dd+" "+(MONTHS[r.d.m-1]||"")+" "+r.d.y+'</div><div class="snip">'+(R.list?listSnippet:snippet)(r,R.hls||R.stems)+'</div></button>';
     });
     if(R.res.length>shown)h+='<div class="more" id="more" style="height:40px"></div>';
   }
