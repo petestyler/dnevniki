@@ -786,7 +786,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="29.11.2026 23:50";
+var BUILD="29.11.2026 23:54";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -3351,7 +3351,7 @@ function openSettings(){
   hwInfo().then(function(t){var e=$("pst");if(e&&!e.textContent&&!DL_STATE.busy)e.textContent=t});
 };
 (function(){var mdT=null,m=$("modal");m.addEventListener("mousedown",function(e){mdT=e.target});m.addEventListener("click",function(e){if(e.target===m&&(mdT===null||mdT===m))closeOv(m,{reason:"backdrop"});mdT=null})})();
-var RT=null;
+var RT=[{"n": "ort-wasm-simd-threaded.asyncify.mjs", "size": 53057, "parts": ["rt-0-0.bin"]}, {"n": "ort-wasm-simd-threaded.asyncify.wasm", "size": 26861777, "parts": ["rt-1-0.bin", "rt-1-1.bin", "rt-1-2.bin"]}, {"n": "ort.webgpu.bundle.min.mjs", "size": 117929, "parts": ["rt-2-0.bin"]}, {"n": "transformers.web.min.js", "size": 456110, "parts": ["rt-3-0.bin"]}];
 if(window.__SHELL&&!RT)document.body.classList.add("novoice");   // сайт без программы распознавания: раздел голоса скрыт
 async function siteRuntime(root){
   if(!window.__SHELL||!RT)return;
