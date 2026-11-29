@@ -1,5 +1,5 @@
 // кэш оболочки: страница открывается мгновенно и без сети; новая версия скачивается целиком и ждёт нажатия «Обновить»
-var C="dnevniki-29112026-2326";
+var C="dnevniki-29112026-2350";
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-180.png"].map(function(u){return new Request(u,{cache:"reload"})}))}))});
 self.addEventListener("message",function(e){if(e.data==="skip")self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("dnevniki-")===0&&k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
