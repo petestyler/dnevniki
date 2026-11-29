@@ -788,7 +788,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="30.11.2026 00:43";
+var BUILD="30.11.2026 00:49";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -3928,9 +3928,10 @@ renderNav();
   function fetchBase(c){return fetch(q(c,"get","&f=base&_="+Date.now()),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http"+r.status);return r.text()}).then(function(txt){if(!txt||txt.length<100)throw new Error("empty");return fetch(q(c,"ver","&f=base&_="+Date.now()),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){return {txt:txt,ver:v}})})}
   function connectScreen(msg0){
     var box=document.createElement("div");box.id="lock";
-    box.innerHTML='<form class="lk"><div class="mhead"><h2>Дневники</h2></div><div class="msheet lksheet">'+(GURL?'<button type="button" id="lkg">Войти через Google</button><p style="margin-top:18px">Или вставь ссылку (код), которую тебе прислали</p>':'<p>Вставь код подключения, который тебе прислали вместе со ссылкой</p>')+'<input id="lkc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Код подключения"><button type="submit">Подключиться</button><div id="lkm">'+(msg0||"")+'</div></div></form>';
+    box.innerHTML='<form class="lk"><div class="mhead"><h2>Дневники</h2></div><div class="msheet lksheet">'+(GURL?'<button type="button" id="lkg">Войти через Google</button><div id="lkalt" hidden><p style="margin-top:18px">Вставь ссылку, которую тебе прислали</p>':'<div id="lkalt"><p>Вставь код подключения, который тебе прислали вместе со ссылкой</p>')+'<input id="lkc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Код подключения"><button type="submit">Подключиться</button></div>'+(GURL?'<button type="button" class="lksub" id="lkshow">Вход по ссылке</button>':"")+'<div id="lkm">'+(msg0||"")+'</div></div></form>';
     showLock(box);
     var gb=box.querySelector("#lkg");if(gb)gb.onclick=gStart;
+    var sh=box.querySelector("#lkshow");if(sh)sh.onclick=function(){sh.hidden=true;revealEl(box.querySelector("#lkalt"));box.querySelector("#lkc").focus()};
     var f=box.querySelector("form"),inp=box.querySelector("#lkc"),msg=box.querySelector("#lkm"),busy=false;
     lockKeepInView(box,inp);
     f.onsubmit=function(e){
