@@ -76,7 +76,7 @@ body.flying .fold,body.flying .fold *{pointer-events:none!important;transition-p
 .fold.away{opacity:0}
 .fold.sf{visibility:hidden}.fold.sf.sfon{visibility:visible}
 .ft.sx{display:flex;align-items:center;justify-content:center;color:var(--tc)}
-.ft.sx svg{position:absolute;left:calc(50% + var(--tabs,0px) / 2 - var(--tabh,36px) * .25);top:calc(50% + .75px - var(--tabh,36px) * .25);width:calc(var(--tabh,36px) * .5);height:calc(var(--tabh,36px) * .5);opacity:.92}
+.ft.sx svg{position:absolute;left:calc(50% + var(--tabs,0px) / 4 - var(--tabh,36px) * .25 - 3px);top:calc(50% - var(--tabh,36px) * .25 + var(--fpad,0px) / 2);width:calc(var(--tabh,36px) * .5);height:calc(var(--tabh,36px) * .5);opacity:.92}
 .pc.rpc{padding-right:30px}
 .folder.srch::before{content:""}
 .folder.srch::after{content:"";position:absolute;right:0;top:-36px;width:170px;height:37px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>") no-repeat center/17px;pointer-events:none}
@@ -760,7 +760,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="28.11.2026 22:58";
+var BUILD="29.11.2026 04:23";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -1196,7 +1196,7 @@ function buildStack(){
       foldSvg(y,G.W,hh,G.th,G.tw)+tabLabel(y)+
       '<div class="fct" style="top:'+(G.th+G.pad)+'px;left:'+G.pad+'px;right:'+G.pad+'px"></div></div>';
   });
-  h+='<div class="fold sf" data-i="'+YEARS.length+'" style="--c:#555;--tc:#fff;--tabh:'+G.th+'px;--tabs:'+Math.min(24,G.tw*0.16)+'px;z-index:1;width:'+G.W+'px;height:'+G.Hc+'px">'+
+  h+='<div class="fold sf" data-i="'+YEARS.length+'" style="--c:#555;--tc:#fff;--tabh:'+G.th+'px;--fpad:'+G.pad+'px;--tabs:'+Math.min(24,G.tw*0.16)+'px;z-index:1;width:'+G.W+'px;height:'+G.Hc+'px">'+
     foldSvg('поиск',G.W,G.Hc,G.th,G.tw)+'<div class="ft sx" style="left:'+(G.W-G.tw)+'px;width:'+G.tw+'px;height:'+G.th+'px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>'+
     '<div class="fct" style="top:'+(G.th+G.pad)+'px;left:'+G.pad+'px;right:'+G.pad+'px"></div></div>';
   st.innerHTML=h;
@@ -2407,7 +2407,7 @@ function flySearch(){
   SFI=Math.floor(Math.random()*YEARS.length);
   var pc0=prev&&prev!==f?prev.style.getPropertyValue("--c"):"",c=pal(YEARS[SFI]),tries=0;
   while(tries++<12){var cc=pal(YEARS[Math.floor(Math.random()*YEARS.length)]);if(cc[0]!==pc0){c=cc;break}}
-  f.style.setProperty("--c",c[0]);f.style.setProperty("--tc",c[1]);f.style.setProperty("--tabh",G.th+"px");f.style.zIndex=2*SFI+1;
+  f.style.setProperty("--c",c[0]);f.style.setProperty("--tc",c[1]);f.style.setProperty("--tabh",G.th+"px");f.style.setProperty("--fpad",G.pad+"px");f.style.zIndex=2*SFI+1;
   var stk=$("stack");stk.classList.add("still");placeFolds();void stk.offsetWidth;stk.classList.remove("still");
   f.classList.add("sfon");
   FLYING=true;
