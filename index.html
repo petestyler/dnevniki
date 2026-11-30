@@ -363,6 +363,9 @@ html.cur-on,html.cur-on *,html.cur-on *::before,html.cur-on *::after{cursor:none
 }
 body.shell.mobst .vsec,body.shell.mobst #vch,body.shell.mobst #dlm,body.shell.mobst #prog,body.shell.mobst #pst,.shell .setsec.pw,.shell .sydrive,.shell #syoff,.shell.novoice .vsec,.shell.novoice #vch,.shell.novoice #dlm,.shell.novoice #prog,.shell.novoice #pst{display:none}
 body.hastohome #hints{display:none!important}
+html.dn-hide #app,html.dn-hide .modal,html.dn-hide #zoom,html.dn-hide .calpop{visibility:hidden!important}
+#lock[data-dev]{opacity:1}
+.mcard #dlfm .fld{margin-bottom:10px}
 #lock .lkhint{margin:0 0 4px;font-size:15px;line-height:1.4;text-align:center}
 #tohome{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:95;width:min(420px,calc(100vw - 20px));background:#121212;color:#efe8d6;border:1px solid #2a2a2a;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.7);font:500 15px/1.5 var(--ui)}
 #tohome p{margin:0 0 10px}#tohome button{width:100%;min-height:44px;margin-top:6px;border:0;border-radius:999px;background:#efe6cf;color:#1b160c;font:600 15px var(--ui)}
@@ -829,7 +832,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="30.11.2026 09:41";
+var BUILD="30.11.2026 16:07";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -3348,6 +3351,27 @@ function syncDlUi(){
     pst.textContent=DL_STATE.msg;
   }
 }
+function devPwDialog(mode){
+  var m=$("modal"),L=window.__devlock,has=L.has(),off=mode==="off";
+  var f=function(id,ph,auto){return '<input class="fld" id="'+id+'" type="password" autocomplete="'+auto+'" placeholder="'+ph+'">'};
+  m.innerHTML='<div class="mcard"><div class="mhead"><h2>'+(off?"Убрать пароль":has?"Сменить пароль":"Пароль на дневник")+'</h2><button class="mx" id="mx" type="button" aria-label="Закрыть">✕</button></div><div class="msheet"><form id="dlfm">'+
+    (has?f("dlold","Нынешний пароль","current-password"):"")+(off?"":f("dlnew","Новый пароль","new-password")+f("dlrep","Новый пароль ещё раз","new-password"))+
+    '<div class="acts"><button class="pill sm '+(off?"dng":"pri")+'" type="submit">'+(off?"Убрать пароль":"Сохранить пароль")+'</button></div><div class="pst" id="dlst"></div>'+
+    '<p class="mt2" style="margin:12px 0 0">Пароль хранится только на этом устройстве. Забыл: на экране пароля «Забыл пароль», войди через Google заново и поставь новый.</p></form></div></div>';
+  openOv(m,{});
+  $("mx").onclick=function(){closeOv(m,{reason:"btn"})};
+  var busy=false;
+  $("dlfm").onsubmit=function(e){
+    e.preventDefault();if(busy)return;var st=$("dlst"),nv=off?"":$("dlnew").value;
+    if(!off&&nv.length<4){st.textContent="Пароль должен быть не короче 4 знаков";return}
+    if(!off&&nv!==$("dlrep").value){st.textContent="Пароли не совпали";return}
+    busy=true;st.textContent="Проверяю…";
+    L.check(has?$("dlold").value:"").then(function(ok){
+      if(!ok){busy=false;st.textContent="Нынешний пароль неверный";return}
+      return (off?L.clear():L.set(nv)).then(function(){closeOv(m,{reason:"ok"});toast(off?"Пароль убран":"Пароль установлен",4000)});
+    }).catch(function(){busy=false;st.textContent="Не получилось сохранить пароль"});
+  };
+}
 function openSettings(){
   var m=$("modal");
   m.innerHTML='<div class="mcard mset"><div class="mhead"><h2>Настройки</h2><button class="mx" id="mx" aria-label="Закрыть">✕</button></div>'+
@@ -3357,6 +3381,7 @@ function openSettings(){
     '<button class="vopt" data-m="small"><b>Маленькая</b><span>быстрая, подходит этому компьютеру, 0,25 ГБ</span></button></div>'+
     '<button class="pill wide pri" id="dlm">Скачать модель для голоса</button><div class="prog" id="prog" hidden><div id="pbar"></div></div><div class="pst" id="pst"></div></div>'+
     '<div class="setsec pw"><h3>Пароль</h3><p class="mt2" id="pwt"></p><div class="acts"><button class="pill sm" id="pwset"></button><button class="pill sm dng" id="pwoff" hidden>Убрать пароль</button></div></div>'+
+    (window.__SHELL&&window.__devlock?'<div class="setsec" id="dlock"><h3>Пароль на дневник</h3><p class="mt2">'+(window.__devlock.has()?"Пароль установлен: дневник спрашивает его при каждом открытии и после перерыва в 5 минут.":"Пароля нет. С паролем дневник на этом устройстве открывается только после его ввода.")+'</p><div class="acts"><button class="pill sm'+(window.__devlock.has()?"":" pri")+'" id="dlset">'+(window.__devlock.has()?"Сменить пароль":"Установить пароль")+'</button>'+(window.__devlock.has()?'<button class="pill sm dng" id="dloff">Убрать пароль</button>':"")+'</div></div>':"")+
     (window.__SHELL?'<div class="setsec vfirst" id="acc"><h3>Вход</h3>'+(window.__IOSWEB?'<p class="mt2">У значка на экране «Домой» свой вход. Скопируй пропуск и вставь его в значке.</p><div class="acts"><button class="pill sm pri" id="accpass">Скопировать пропуск для значка</button></div>':"")+'<div class="acts"><button class="pill sm" id="accout">Выйти</button></div><div class="pst" id="accst"></div></div>':"")+
     '<div class="setsec vfirst"><h3>Версия</h3><p class="mt2">Сборка от '+BUILD+'</p></div>'+
     '<div class="setsec sydrive"><h3>Google Диск</h3><p class="mt2">Записи и фото сохраняются на твоём Диске и подтягиваются на других устройствах.</p><div class="acts"><button class="pill sm pri" id="syw">Подключить мой Google Диск по шагам</button></div><p class="mt2" style="margin-top:14px">Если адрес и ключ уже есть, впиши их:</p>'+
@@ -3379,6 +3404,8 @@ function openSettings(){
     SY={url:u,key:k};safeLS(function(){localStorage.setItem("dn_sync",JSON.stringify(SY))});$("syst").textContent="Синхронизирую…";
     syRun().then(function(r){syShow();$("syst").textContent="Готово. С Диска получено записей: "+r.changed+(r.up?", на Диск отправлено"+"":"")},function(e){$("syst").textContent="Не получилось: "+(e&&e.message||e)});
   };
+  if($("dlset"))$("dlset").onclick=function(){devPwDialog("set")};
+  if($("dloff"))$("dloff").onclick=function(){devPwDialog("off")};
   if($("accpass"))$("accpass").onclick=function(){window.__copyPass().then(function(){$("accst").textContent="Скопировано. Открой значок «Дневники» и нажми «Вставить пропуск из Safari». Никому это не пересылай"},function(){$("accst").textContent="Не получилось скопировать, нажми ещё раз"})};
   if($("accout")){var sure=false;$("accout").onclick=function(){
     var b=this,st=$("accst");
@@ -3899,7 +3926,7 @@ renderNav();
   if("serviceWorker" in navigator){
     // страница берётся из сети, когда она есть; если новая версия пришла, пока дневник открыт, читатель нажимает «Обновить»,
     // а на экране входа обновление применяется само
-    var MYV="dnevniki-"+"30.11.2026 09:41".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
+    var MYV="dnevniki-"+"30.11.2026 16:07".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
     var reload=function(){try{if(window.__beforeUpdate)window.__beforeUpdate()}catch(e){}location.reload()};
     var offer=function(){
       var lk=document.getElementById("lock"),inp=lk&&lk.querySelector("input");
@@ -3935,9 +3962,63 @@ renderNav();
   window.__passLink=function(){var c=conn();return c?location.origin+location.pathname.replace(/index\.html$/,"")+"#c="+btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,k:c.key})))):""};
   window.__logout=function(){
     // пропуск и сохранённый дневник стираются только на этом устройстве; на Диске всё остаётся
-    try{["dn_sync","dn_basever","dn_fav","dn_sync_t","dn_nonce"].forEach(function(k){localStorage.removeItem(k)})}catch(x){}
-    sset("conn",null).then(function(){return sset("base",null)}).then(function(){location.replace(location.pathname)});
+    try{["dn_sync","dn_basever","dn_fav","dn_sync_t","dn_nonce","dn_lock"].forEach(function(k){localStorage.removeItem(k)})}catch(x){}
+    sset("lock",null).then(function(){return sset("conn",null)}).then(function(){return sset("base",null)}).then(function(){location.replace(location.pathname)});
   };
+  /* пароль этого устройства: хранится только соль и отпечаток PBKDF2, на Диск ничего не уходит */
+  var LOCKREC=null,LOCKWAIT=5*60*1000;
+  function lockRead(){
+    var a=null;try{a=JSON.parse(localStorage.getItem("dn_lock")||"null")}catch(x){}
+    if(a&&a.s&&a.h)return Promise.resolve(a);
+    return sget("lock").then(function(b){return b&&b.s&&b.h?b:null});
+  }
+  function lockHash(pw,salt,n){
+    var te=new TextEncoder();
+    return crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+      return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:Uint8Array.from(atob(salt),function(c){return c.charCodeAt(0)}),iterations:n},k,256);
+    }).then(function(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))});
+  }
+  function lockSave(rec){
+    LOCKREC=rec;try{if(rec)localStorage.setItem("dn_lock",JSON.stringify(rec));else localStorage.removeItem("dn_lock")}catch(x){}
+    return sset("lock",rec);
+  }
+  window.__devlock={
+    has:function(){return !!LOCKREC},
+    check:function(pw){return LOCKREC?lockHash(pw,LOCKREC.s,LOCKREC.n).then(function(h){return h===LOCKREC.h}):Promise.resolve(true)},
+    set:function(pw){var s=btoa(String.fromCharCode.apply(null,crypto.getRandomValues(new Uint8Array(16)))),n=200000;return lockHash(pw,s,n).then(function(h){return lockSave({s:s,n:n,h:h})})},
+    clear:function(){return lockSave(null)}
+  };
+  function devLockScreen(done){
+    if(document.getElementById("lock"))return;
+    var box=document.createElement("div");box.id="lock";box.setAttribute("data-dev","1");
+    box.innerHTML='<form class="lk"><div class="mhead"><h2>Дневники</h2></div><div class="msheet lksheet"><p>Введи пароль, чтобы открыть</p><input id="dlp" type="password" autocomplete="current-password" placeholder="Пароль"><button type="submit">Открыть</button><div id="lkm"></div><button type="button" class="lksub" id="dlf">Забыл пароль</button></div></form>';
+    var under=["app","modal","zoom","calpop"].map(function(i){return document.getElementById(i)}).filter(Boolean);under.forEach(function(el){el.inert=true});
+    document.body.appendChild(box);document.documentElement.classList.remove("dn-hide");
+    var f=box.querySelector("form"),inp=box.querySelector("#dlp"),msg=box.querySelector("#lkm"),fg=box.querySelector("#dlf"),busy=false,bad=0,sure=false;
+    lockKeepInView(box,inp);setTimeout(function(){if(box.parentNode)inp.focus()},50);
+    f.onsubmit=function(e){
+      e.preventDefault();if(busy||!inp.value)return;busy=true;msg.textContent="Проверяю…";
+      window.__devlock.check(inp.value).then(function(ok){
+        if(ok){under.forEach(function(el){el.inert=false});hideLock(box,done);return}
+        bad++;inp.value="";box.classList.remove("bad");void box.offsetWidth;box.classList.add("bad");
+        var wait=bad>=5?Math.min(60,(bad-4)*10):0;msg.textContent="Неверный пароль"+(wait?". Подожди "+wait+" с":"");
+        setTimeout(function(){busy=false;if(wait)msg.textContent="Неверный пароль";inp.focus()},wait*1000);
+      },function(){busy=false;msg.textContent="Не получилось проверить пароль"});
+    };
+    fg.onclick=function(){
+      if(!sure){sure=true;fg.textContent="Выйти и войти заново";msg.textContent="Пароль сотрётся на этом устройстве. Записи останутся, войти нужно будет снова через Google";return}
+      try{["dn_sync","dn_basever","dn_nonce","dn_lock"].forEach(function(k){localStorage.removeItem(k)})}catch(x){}
+      sset("lock",null).then(function(){return sset("conn",null)}).then(function(){return sset("base",null)}).then(function(){location.replace(location.pathname)});
+    };
+  }
+  var hiddenAt=0;
+  document.addEventListener("visibilitychange",function(){
+    if(!LOCKREC)return;
+    if(document.hidden){hiddenAt=Date.now();document.documentElement.classList.add("dn-hide");return}
+    if(hiddenAt&&Date.now()-hiddenAt>=LOCKWAIT&&!document.getElementById("lock"))devLockScreen(function(){});
+    else document.documentElement.classList.remove("dn-hide");
+    hiddenAt=0;
+  });
   function toHomeSheet(){
     // iPhone, Safari после входа: у значка на экране «Домой» своё хранилище, пропуск переносится копированием
     var b=document.createElement("div");b.id="tohome";
@@ -4037,6 +4118,8 @@ renderNav();
       });
     }).catch(function(){});
   }
+  lockRead().then(function(l){LOCKREC=l;if(l)devLockScreen(start);else start()});
+  function start(){
   var gt=/[#&]id_token=([A-Za-z0-9_\-.]+)/.exec(location.hash||"");
   if(gt&&GURL){try{history.replaceState(null,"",location.pathname)}catch(x){}gReturn(gt[1]);return}
   Promise.all([sget("base"),sget("conn")]).then(function(arr){
@@ -4060,6 +4143,7 @@ renderNav();
       if(hm){var ip=document.getElementById("lkc");if(ip){ip.value=hm[1];try{history.replaceState(null,"",location.pathname)}catch(x){}ip.form.dispatchEvent(new Event("submit",{cancelable:true}))}}
     }
   });
+  }
 })();
 </script>
 <script id="cursorjs">
