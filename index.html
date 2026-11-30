@@ -164,11 +164,12 @@ body:not(.rd) #dbar,#dbar.gone{opacity:0;transform:translateY(8px);pointer-event
 .paper textarea#ed{width:100%;height:calc(100% - 90px);min-height:300px;font:400 var(--dfs,22px)/1.58 var(--read);padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);resize:none;outline:none;box-shadow:none}
 .leaf.flow .paper textarea#ed{height:55vh}
 
-/* ---------- курсор: системный виден всегда; стеклянный круг с сайта НЕСОЛЬ рисуется под ним только как украшение.
-   Не прятать системный курсор: на части компьютеров круг не появляется, и читатель остаётся без курсора ---------- */
+/* ---------- курсор: пока нет класса cur-on (его ставит скрипт cursorjs), виден системный ---------- */
 .fold path.bd,.fold path.tb,.rdr path.tz,.res:not(.miss),.dy,.mt{cursor:pointer}
 .paper .pic,.wpics .pic{cursor:zoom-in}
-.cursor{position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:300;transition:opacity .2s}
+.cursor{position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:10000;transition:opacity .2s}
+html.cur-on,html.cur-on *,html.cur-on *::before,html.cur-on *::after{cursor:none!important}
+.cursor .cr{box-shadow:0 0 0 1px rgba(128,128,128,.55)}
 @property --th{syntax:"<angle>";inherits:true;initial-value:0deg}
 @property --D{syntax:"<length>";inherits:true;initial-value:18.4px}
 /* обычный круг вдвое меньше по площади прежнего (26px), при наведении на активное равен прежнему обычному, в режиме лупы между прежним обычным и прежней лупой */
@@ -189,7 +190,6 @@ body:not(.rd) #dbar,#dbar.gone{opacity:0;transform:translateY(8px);pointer-event
 .cursor.hov .dt,.cursor.dn .dt{opacity:1;transform:none}
 .cursor.dn .dt{transform:scale(1.25)}
 .cursor.out{opacity:0}
-@media(pointer:coarse){ .cursor{display:none} }
 .wbtn{display:flex;align-items:center;gap:10px;flex:none;height:50px;border:0;border-radius:999px;background:var(--btn);color:#efe6cf;font:500 16px var(--ui);padding:0 20px;box-shadow:var(--bsh);transition:background .2s,transform .15s,box-shadow .15s}
 .wbtn:hover{background:var(--btnh)}
 .wbtn:active,.ib:active,.dk .pill:active,.dk .cam:active{transform:translateY(1px);box-shadow:var(--bsa)}
@@ -606,6 +606,20 @@ body.mobst.mobls .mcard .msheet{padding:6px 16px 14px}
 .mcard #acc + .setsec{margin-top:22px;padding-top:18px;border-top:1px solid #2a2a2a}
 .kmenu button{background:var(--btn);border:0;color:#efe6cf}
 .kmenu button:hover{background:var(--btnh)}
+/* ---------- служебные экраны и сообщения: чёрные, без цветных и бежевых вставок ---------- */
+#lock button,#tohome button,#upd button,.mcard .pill.pri,.mcard .msheet .pill.pri{background:#ededeb;color:#121212}
+#lock button:hover,.mcard .msheet .pill.pri:hover{background:#fff}
+#lock button.lksub{background:transparent;color:#bdbdb8}
+#lock button.lksub:hover{background:#1d1d1d;color:#fff}
+#tohome #thx,#upd #updno{background:#1f1f1f;color:#ededeb}
+#lock .mhead,#lock .mhead h2,#lock .lksheet,#lock input,#tohome,#upd{color:#ededeb}
+#lock p,#lock .lkhint,#lock #lkm{color:#a8a8a3}
+#lock p.err{color:#ff8d7a}
+#lock input:focus{border-color:#777;box-shadow:none}
+#toast{background:#121212;color:#ededeb;border:1px solid #2a2a2a}
+.mcard .prog>div{background:#ededeb}
+.mcard .vopt.on{border-color:#ededeb;background:#242424}
+.kmenu button{color:#ededeb}
 #app{transition:opacity 260ms var(--ease)}
 #app.appinit{opacity:0}
 
@@ -815,7 +829,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="30.11.2026 04:59";
+var BUILD="30.11.2026 09:41";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -2292,7 +2306,7 @@ function buildCopyHtml(pw){
   var clone=document.documentElement.cloneNode(true);
   clone.querySelector("#app").innerHTML="";
   ["toast","zoom"].forEach(function(id){var e=clone.querySelector("#"+id);if(e){e.removeAttribute("style");e.removeAttribute("class");e.innerHTML=""}});
-  ["mainrun","lock"].forEach(function(id){var e=clone.querySelector("#"+id);if(e)e.remove()});
+  ["mainrun","lock","cursor"].forEach(function(id){var e=clone.querySelector("#"+id);if(e)e.remove()});
   var m=clone.querySelector("#modal");if(m){m.className="modal";m.innerHTML="";m.setAttribute("hidden","")}
   clone.querySelector("body").removeAttribute("class");
   var o={};YEARS.forEach(function(y){o[y]=RAW[y].map(function(d){return{d:d.d,w:d.w,t:d.t,p:d.p}})});
@@ -3442,25 +3456,6 @@ async function downloadModel(){
   if($("dlm"))$("dlm").disabled=false;
 }
 
-/* курсор: как на сайте НЕСОЛЬ, стеклянный круг идёт за мышью без задержки; системного курсора нет нигде.
-   Над кнопками круг растёт; над фото, сканом и чеком растёт сильнее и в нём проявляется лупа; щелчок оставляет в центре размытую точку */
-(function(){
-  if(!matchMedia("(pointer:fine)").matches)return;
-  var cur=document.createElement("div");cur.className="cursor out";cur.id="cursor";
-  cur.innerHTML='<div class="cr"></div><svg class="mg" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11.5" cy="11.5" r="5.2"/><path d="M15.4 15.4L19.5 19.5"/></svg><div class="dt"></div>';
-  document.body.appendChild(cur);
-  var ZSEL=".paper .pic,.wpics .pic",HSEL="a,button,label,.fold path.bd,.fold path.tb,.rdr path.tz,.res:not(.miss),[role=button]",dt=cur.querySelector(".dt");
-  addEventListener("mousemove",function(e){cur.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)";cur.classList.remove("out")},{passive:true});
-  addEventListener("mouseover",function(e){var t=e.target,c=t.closest?t:t.parentElement;if(!c||!c.closest)return;
-    var z=!!c.closest(ZSEL),h=!z&&!!c.closest(HSEL),tx=!z&&!h&&!!c.closest(".paper,textarea,#q,input[type=text],input:not([type])");
-    cur.classList.toggle("zm",z);cur.classList.toggle("hov",h);cur.classList.toggle("tx",tx);
-    if(tx){var te=c.closest(".text,h1,.mrg,textarea,#q,input")||(c.closest(".leaf")||document).querySelector(".text")||c,fs=parseFloat(getComputedStyle(te).fontSize)||20;
-      cur.style.setProperty("--bh",Math.max(22,Math.min(52,Math.round(fs*1.2)))+"px")}});
-  addEventListener("mousedown",function(){cur.classList.add("dn")},{passive:true});
-  addEventListener("mouseup",function(){cur.classList.remove("dn")},{passive:true});
-  addEventListener("blur",function(){cur.classList.remove("dn")});
-  document.documentElement.addEventListener("mouseleave",function(){cur.classList.add("out")});
-})();
 
 /* при запуске: если нужный этому компьютеру вариант модели уже лежит в папке, кнопки скачивания нет */
 (function(){
@@ -3904,7 +3899,7 @@ renderNav();
   if("serviceWorker" in navigator){
     // страница берётся из сети, когда она есть; если новая версия пришла, пока дневник открыт, читатель нажимает «Обновить»,
     // а на экране входа обновление применяется само
-    var MYV="dnevniki-"+"30.11.2026 04:59".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
+    var MYV="dnevniki-"+"30.11.2026 09:41".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
     var reload=function(){try{if(window.__beforeUpdate)window.__beforeUpdate()}catch(e){}location.reload()};
     var offer=function(){
       var lk=document.getElementById("lock"),inp=lk&&lk.querySelector("input");
@@ -4065,6 +4060,59 @@ renderNav();
       if(hm){var ip=document.getElementById("lkc");if(ip){ip.value=hm[1];try{history.replaceState(null,"",location.pathname)}catch(x){}ip.form.dispatchEvent(new Event("submit",{cancelable:true}))}}
     }
   });
+})();
+</script>
+<script id="cursorjs">
+/* курсор: стеклянный круг с сайта НЕСОЛЬ идёт за мышью. Системная стрелка прячется только после того, как круг
+   действительно нарисовался под настоящей мышью, и возвращается при любом сомнении: нет кадра 1,5 с, ошибка,
+   «уменьшить движение», касание пальцем, поле ввода, окно потеряло фокус */
+(function(){
+  try{
+    var root=document.documentElement,reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+    var can=window.CSS&&CSS.supports&&(CSS.supports("backdrop-filter","invert(1)")||CSS.supports("-webkit-backdrop-filter","invert(1)"));
+    if(!can||!window.PointerEvent||!window.requestAnimationFrame)return;
+    var cur=null,watch=0,broken=false,pend=false,x=0,y=0;
+    var ZSEL=".paper .pic,.wpics .pic",HSEL="a,button,label,.fold path.bd,.fold path.tb,.rdr path.tz,.res:not(.miss),[role=button]";
+    var FIELD="input,textarea,select,[contenteditable=true]";
+    var off=function(){clearTimeout(watch);watch=0;root.classList.remove("cur-on");if(cur)cur.classList.add("out")};
+    var make=function(){
+      var old=document.getElementById("cursor");if(old)old.parentNode.removeChild(old);
+      cur=document.createElement("div");cur.className="cursor out";cur.id="cursor";
+      cur.innerHTML='<div class="cr"></div><svg class="mg" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11.5" cy="11.5" r="5.2"/><path d="M15.4 15.4L19.5 19.5"/></svg><div class="dt"></div>';
+      document.body.appendChild(cur);
+    };
+    var kind=function(t){
+      var c=t&&t.closest?t:t&&t.parentElement;if(!c||!c.closest||!cur)return;
+      var z=!!c.closest(ZSEL),h=!z&&!!c.closest(HSEL),tx=!z&&!h&&!!c.closest(".paper");
+      cur.classList.toggle("zm",z);cur.classList.toggle("hov",h);cur.classList.toggle("tx",tx);
+      if(tx){var te=c.closest(".text,h1,.mrg")||(c.closest(".leaf")||document).querySelector(".text")||c,fs=parseFloat(getComputedStyle(te).fontSize)||20;
+        cur.style.setProperty("--bh",Math.max(22,Math.min(52,Math.round(fs*1.2)))+"px")}
+    };
+    var frame=function(){
+      pend=false;
+      if(broken||!cur)return;
+      var s=getComputedStyle(cur),r=cur.querySelector(".cr").getBoundingClientRect();
+      if(s.display==="none"||s.visibility==="hidden"||!(parseFloat(s.opacity)>0)||!(r.width>0&&r.height>0)||x<0||y<0||x>innerWidth||y>innerHeight){requestAnimationFrame(frame);pend=true;return}
+      clearTimeout(watch);watch=0;root.classList.add("cur-on");
+    };
+    addEventListener("pointermove",function(e){
+      if(broken)return;
+      if(e.pointerType!=="mouse"||reduce.matches){off();return}
+      var t=e.target;
+      if(t&&t.closest&&t.closest(FIELD)){off();return}
+      if(!cur||!cur.isConnected)make();
+      x=e.clientX;y=e.clientY;cur.style.transform="translate("+x+"px,"+y+"px)";cur.classList.remove("out");kind(t);
+      if(!watch)watch=setTimeout(off,1500);
+      if(!pend){pend=true;requestAnimationFrame(frame)}
+    },{passive:true});
+    addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"){off();return}if(cur)cur.classList.add("dn")},{passive:true});
+    addEventListener("pointerup",function(){if(cur)cur.classList.remove("dn")},{passive:true});
+    addEventListener("blur",function(){off();if(cur)cur.classList.remove("dn")});
+    document.addEventListener("visibilitychange",off);
+    root.addEventListener("mouseleave",off);
+    addEventListener("error",function(e){if(e&&e.message){broken=true;off()}});
+    addEventListener("unhandledrejection",function(){off()});
+  }catch(e){try{document.documentElement.classList.remove("cur-on")}catch(x){}}
 })();
 </script>
 </body>
