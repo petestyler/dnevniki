@@ -362,7 +362,12 @@ body:not(.rd) #dbar,#dbar.gone{opacity:0;transform:translateY(8px);pointer-event
   #lkm{min-height:18px;margin-top:8px;font-size:13px}
 }
 body.shell.mobst .vsec,body.shell.mobst #vch,body.shell.mobst #dlm,body.shell.mobst #prog,body.shell.mobst #pst,.shell .setsec.pw,.shell .sydrive,.shell #syoff,.shell.novoice .vsec,.shell.novoice #vch,.shell.novoice #dlm,.shell.novoice #prog,.shell.novoice #pst{display:none}
-#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center;background:#121212;color:#efe8d6;border:1px solid #2a2a2a;border-radius:18px;padding:10px 12px 10px 18px;box-shadow:0 18px 40px rgba(0,0,0,.7);font:500 16px/1.3 var(--ui)}
+body.hastohome #hints{display:none!important}
+#lock .lkhint{margin:0 0 4px;font-size:15px;line-height:1.4;text-align:center}
+#tohome{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:95;width:min(420px,calc(100vw - 20px));background:#121212;color:#efe8d6;border:1px solid #2a2a2a;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.7);font:500 15px/1.5 var(--ui)}
+#tohome p{margin:0 0 10px}#tohome button{width:100%;min-height:44px;margin-top:6px;border:0;border-radius:999px;background:#efe6cf;color:#1b160c;font:600 15px var(--ui)}
+#tohome #thx{background:var(--btn);color:#efe6cf}
+#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:400;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center;background:#121212;color:#efe8d6;border:1px solid #2a2a2a;border-radius:18px;padding:10px 12px 10px 18px;box-shadow:0 18px 40px rgba(0,0,0,.7);font:500 16px/1.3 var(--ui)}
 #upd button{height:40px;padding:0 16px;border:0;border-radius:999px;background:#efe6cf;color:#1b160c;font:600 15px var(--ui)}
 #upd #updno{background:var(--btn);color:#efe6cf}
 body.mobst #upd{bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -788,7 +793,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="30.11.2026 00:49";
+var BUILD="30.11.2026 04:32";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -3316,6 +3321,7 @@ function openSettings(){
     '<button class="vopt" data-m="small"><b>Маленькая</b><span>быстрая, подходит этому компьютеру, 0,25 ГБ</span></button></div>'+
     '<button class="pill wide pri" id="dlm">Скачать модель для голоса</button><div class="prog" id="prog" hidden><div id="pbar"></div></div><div class="pst" id="pst"></div></div>'+
     '<div class="setsec pw"><h3>Пароль</h3><p class="mt2" id="pwt"></p><div class="acts"><button class="pill sm" id="pwset"></button><button class="pill sm dng" id="pwoff" hidden>Убрать пароль</button></div></div>'+
+    (window.__SHELL?'<div class="setsec vfirst" id="acc"><h3>Вход</h3>'+(window.__IOSWEB?'<p class="mt2">У значка на экране «Домой» свой вход. Скопируй пропуск и вставь его в значке.</p><div class="acts"><button class="pill sm pri" id="accpass">Скопировать пропуск для значка</button></div>':"")+'<div class="acts"><button class="pill sm" id="accout">Выйти</button></div><div class="pst" id="accst"></div></div>':"")+
     '<div class="setsec vfirst"><h3>Версия</h3><p class="mt2">Сборка от '+BUILD+'</p></div>'+
     '<div class="setsec sydrive"><h3>Google Диск</h3><p class="mt2">Записи и фото сохраняются на твоём Диске и подтягиваются на других устройствах.</p><div class="acts"><button class="pill sm pri" id="syw">Подключить мой Google Диск по шагам</button></div><p class="mt2" style="margin-top:14px">Если адрес и ключ уже есть, впиши их:</p>'+
     '<input class="fld" id="syu" placeholder="Адрес синхронизации (https://script.google.com/…)"><input class="fld" id="syk" placeholder="Ключ"><div class="acts"><button class="pill sm pri" id="syon">Включить и синхронизировать</button><button class="pill sm dng" id="syoff" hidden>Выключить</button></div><div class="acts"><button class="pill sm" id="sycode" hidden>Скопировать код для телефона</button><button class="pill sm" id="sypush" hidden>Отправить дневник на Диск</button></div><div class="pst" id="syst"></div></div>'+
@@ -3337,6 +3343,13 @@ function openSettings(){
     SY={url:u,key:k};safeLS(function(){localStorage.setItem("dn_sync",JSON.stringify(SY))});$("syst").textContent="Синхронизирую…";
     syRun().then(function(r){syShow();$("syst").textContent="Готово. С Диска получено записей: "+r.changed+(r.up?", на Диск отправлено"+"":"")},function(e){$("syst").textContent="Не получилось: "+(e&&e.message||e)});
   };
+  if($("accpass"))$("accpass").onclick=function(){window.__copyPass().then(function(){$("accst").textContent="Скопировано. Открой значок «Дневники» и нажми «Вставить пропуск из Safari». Никому это не пересылай"},function(){$("accst").textContent="Не получилось скопировать, нажми ещё раз"})};
+  if($("accout")){var sure=false;$("accout").onclick=function(){
+    var b=this,st=$("accst");
+    if(!sure){sure=true;b.textContent="Да, выйти";st.textContent="Записи останутся на Диске. Чтобы вернуться, нужно будет снова войти";return}
+    st.textContent="Сохраняю записи на Диск…";b.disabled=true;
+    syRun().then(function(){window.__logout()},function(){b.disabled=false;sure=false;b.textContent="Выйти";st.textContent="Нет связи с Диском, поэтому не выхожу: записи могли бы потеряться"});
+  }}
   $("syw").onclick=openWizard;$("bkx").onclick=exportBackup;$("bki").onclick=importBackup;
   if(window.__SHELL)$("sypush").textContent="Перенести дневник на этот Диск";
   $("sypush").onclick=function(){$("syst").textContent="Отправляю дневник на Диск…";pushAll().then(function(){$("syst").textContent=DNC.pw?"Дневник отправлен на Диск и зашифрован твоим паролем":"Дневник отправлен на Диск"},function(e){$("syst").textContent="Не получилось: "+(e&&e.message||e)})};
@@ -3894,6 +3907,25 @@ renderNav();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
   var MEM_CONN=null;
   var GCID="83733902884-rgd60rvpbbora1cb5k1rm2da5n5t2n5l.apps.googleusercontent.com",GURL="https://script.google.com/macros/s/AKfycbwPu68d9UiJ2EewNveXH77j67zcBLE_bWHvQ37-d2FCyWaTkkwVG3eF4tBmJkASd0Kv/exec";
+  var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var APP=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+  window.__IOSWEB=IOS&&!APP;
+  window.__passLink=function(){var c=conn();return c?location.origin+location.pathname.replace(/index\.html$/,"")+"#c="+btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,k:c.key})))):""};
+  window.__logout=function(){
+    // пропуск и сохранённый дневник стираются только на этом устройстве; на Диске всё остаётся
+    try{["dn_sync","dn_basever","dn_fav","dn_sync_t","dn_nonce"].forEach(function(k){localStorage.removeItem(k)})}catch(x){}
+    sset("conn",null).then(function(){return sset("base",null)}).then(function(){location.replace(location.pathname)});
+  };
+  function toHomeSheet(){
+    // iPhone, Safari после входа: у значка на экране «Домой» своё хранилище, пропуск переносится копированием
+    var b=document.createElement("div");b.id="tohome";
+    b.innerHTML='<p><b>Чтобы входить со значка:</b><br>1. Нажми «Скопировать пропуск».<br>2. Если значка ещё нет: «Поделиться», «На экран Домой».<br>3. Открой значок и нажми «Вставить пропуск из Safari».</p><button type="button" id="thc">Скопировать пропуск</button><button type="button" id="thx">Закрыть</button>';
+    document.body.appendChild(b);document.body.classList.add("hastohome");
+    b.querySelector("#thx").onclick=function(){b.remove();document.body.classList.remove("hastohome")};
+    b.querySelector("#thc").onclick=function(){var el=this;copyPass().then(function(){el.textContent="Скопировано, открывай значок"},function(){el.textContent="Не получилось, нажми ещё раз"})};
+  }
+  function copyPass(){var t=window.__passLink();if(!t||!navigator.clipboard)return Promise.reject();return navigator.clipboard.writeText(t)}
+  window.__copyPass=copyPass;
   function gStart(){
     var n=String(Date.now())+"-"+Math.random().toString(36).slice(2);
     try{localStorage.setItem("dn_nonce",n)}catch(x){}
@@ -3913,7 +3945,7 @@ renderNav();
       var c={url:GURL,key:j.s};st.textContent="Загружаю дневник…";
       return fetchBase(c).then(function(r){
         try{localStorage.setItem("dn_basever",r.ver);localStorage.removeItem("dn_nonce")}catch(x){}
-        return saveConn(c).then(function(){return sset("base",r.txt)}).then(function(){hideLock(box,function(){window.__fromLock=true;d.textContent=r.txt;proceed()})});
+        return saveConn(c).then(function(){return sset("base",r.txt)}).then(function(){hideLock(box,function(){window.__fromLock=true;d.textContent=r.txt;proceed();if(IOS&&!APP)toHomeSheet()})});
       });
     }).catch(function(){fail("Нет связи. Проверь интернет и войди ещё раз")});
   }
@@ -3928,9 +3960,18 @@ renderNav();
   function fetchBase(c){return fetch(q(c,"get","&f=base&_="+Date.now()),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http"+r.status);return r.text()}).then(function(txt){if(!txt||txt.length<100)throw new Error("empty");return fetch(q(c,"ver","&f=base&_="+Date.now()),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){return {txt:txt,ver:v}})})}
   function connectScreen(msg0){
     var box=document.createElement("div");box.id="lock";
-    box.innerHTML='<form class="lk"><div class="mhead"><h2>Дневники</h2></div><div class="msheet lksheet">'+(GURL?'<button type="button" id="lkg">Войти через Google</button><div id="lkalt" hidden><p style="margin-top:18px">Вставь ссылку, которую тебе прислали</p>':'<div id="lkalt"><p>Вставь код подключения, который тебе прислали вместе со ссылкой</p>')+'<input id="lkc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Код подключения"><button type="submit">Подключиться</button></div>'+(GURL?'<button type="button" class="lksub" id="lkshow">Вход по ссылке</button>':"")+'<div id="lkm">'+(msg0||"")+'</div></div></form>';
+    box.innerHTML='<form class="lk"><div class="mhead"><h2>Дневники</h2></div><div class="msheet lksheet">'+(IOS&&!APP?'<p class="lkhint">Сначала добавь дневник на экран «Домой»: «Поделиться», «На экран Домой». Потом открой значок и входи там.</p>':"")+(IOS&&APP?'<button type="button" id="lkpaste">Вставить пропуск из Safari</button><p class="lkhint">или</p>':"")+(GURL?'<button type="button" id="lkg">Войти через Google</button><div id="lkalt" hidden><p style="margin-top:18px">Вставь ссылку, которую тебе прислали</p>':'<div id="lkalt"><p>Вставь код подключения, который тебе прислали вместе со ссылкой</p>')+'<input id="lkc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Код подключения"><button type="submit">Подключиться</button></div>'+(GURL?'<button type="button" class="lksub" id="lkshow">Вход по ссылке</button>':"")+'<div id="lkm">'+(msg0||"")+'</div></div></form>';
     showLock(box);
     var gb=box.querySelector("#lkg");if(gb)gb.onclick=gStart;
+    var pb=box.querySelector("#lkpaste");
+    if(pb)pb.onclick=function(){
+      var manual=function(){var a=box.querySelector("#lkalt"),s=box.querySelector("#lkshow");if(s)s.hidden=true;if(a)revealEl(a);box.querySelector("#lkm").textContent="Нажми на поле, выбери «Вставить», затем «Подключиться»";box.querySelector("#lkc").focus()};
+      if(!navigator.clipboard||!navigator.clipboard.readText){manual();return}
+      navigator.clipboard.readText().then(function(t){
+        if(!t||t.indexOf("#c=")<0){box.querySelector("#lkm").textContent="Пропуск не скопирован. Открой дневник в Safari, шестерёнка, «Скопировать пропуск для значка»";return}
+        var i=box.querySelector("#lkc");i.value=t.trim();i.form.dispatchEvent(new Event("submit",{cancelable:true}));
+      },manual);
+    };
     var sh=box.querySelector("#lkshow");if(sh)sh.onclick=function(){sh.hidden=true;revealEl(box.querySelector("#lkalt"));box.querySelector("#lkc").focus()};
     var f=box.querySelector("form"),inp=box.querySelector("#lkc"),msg=box.querySelector("#lkm"),busy=false;
     lockKeepInView(box,inp);
