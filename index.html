@@ -144,6 +144,10 @@ body:not(.rd) #dbar,#dbar.gone{opacity:0;transform:translateY(8px);pointer-event
   background:radial-gradient(circle,transparent 9.1px,rgba(80,58,25,.34) 9.6px,rgba(255,251,238,.6) 11.2px,rgba(80,58,25,.12) 13.2px,transparent 15.5px)}
 .pc{position:absolute;left:84px;top:34px;bottom:28px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(120,95,50,.35) transparent}
 .leaf.flow .pc{position:relative;left:auto;top:auto;bottom:auto;overflow:visible;padding:22px 12px 30px 52px}
+/* колонка с прокруткой обрезает всё по своему краю, поэтому она шире текста: тени и наклонённые углы фото помещаются в запас.
+   Текст стоит там же: 52+32 = 84 слева, справа запас 36 из правого поля */
+.leaf:not(.flow) .pc{box-sizing:border-box;left:52px;bottom:12px;padding:0 36px 16px 32px}
+.leaf:not(.flow) .pc.rpc{padding-right:66px}
 .hd{margin-bottom:12px}
 .mrg{display:block;font:400 12px/1.5 var(--mono);color:#7d7058;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .paper h1{font:italic 500 var(--hfs,52px)/1.02 var(--disp);margin:0 0 4px;letter-spacing:-.01em;color:#16120a}
@@ -708,10 +712,13 @@ body.mobst .leaf.flow .paper h1,body.mobst .sheet h1{font-size:clamp(32px,10vw,4
 body.mobst.mobls .leaf.flow .paper h1,body.mobst.mobls .sheet h1{font-size:34px}
 body.mobst .leaf.flow .paper .text,body.mobst .sheet .text{font-size:18px;line-height:1.45}
 body.mobst .paper .text::after{content:"";display:table;clear:both}
-body.mobst .paper .pic{padding:4px;margin:4px 0 10px 12px;clear:both;max-width:48%}
+body.mobst .paper .pic{padding:4px;margin:4px 4px 10px 12px;clear:both;max-width:48%}
 body.mobst .paper .pic.l{margin:4px 12px 10px 2px}
 body.mobst .paper .pic:not(.rc)::after{inset:4px}
 body.mobst .pic::before{width:54px;height:16px;top:-8px;margin-left:-27px}
+/* на телефоне поля листа узкие: тень короче, чтобы целиком помещалась на бумаге */
+body.mobst .paper .pic:not(.rc){box-shadow:0 4px 10px rgba(0,0,0,.33)}
+body.mobst .paper .pic.rc{filter:drop-shadow(0 4px 5px rgba(0,0,0,.33))}
 body.mobst .pic.rc{padding:0}
 body.mobst .pic.rc::before{width:15px;height:38px;top:-11px}
 body.mobst .rp{padding:11px 6px 8px}
@@ -739,7 +746,7 @@ body.mobst .rst.wmh{margin:0 0 10px;padding:10px 13px;border:1.5px solid rgba(21
 body.mobst .rst.wmh.open{opacity:1;transform:none}
 body.mobst #wtext{height:clamp(190px,34vh,280px);height:clamp(190px,34dvh,280px);min-height:170px;font-size:18px;line-height:1.5;background-image:repeating-linear-gradient(transparent 0,transparent calc(1.5em - 1px),rgba(120,100,60,.22) calc(1.5em - 1px),rgba(120,100,60,.22) 1.5em)}
 body.mobst.mobls #wtext{height:150px;min-height:130px}
-body.mobst .wpics{gap:12px;padding:12px 2px 4px}
+body.mobst .wpics{gap:12px;padding:12px 10px 4px}
 body.mobst .wpics .pic{width:calc(50% - 6px);max-width:180px;margin:2px 0;padding:4px}
 body.mobst #actw,body.mobst .wact{--bsz:48px;--bicon:22px;--bside:14px;position:fixed!important;left:0;right:0;bottom:0;z-index:25;margin:0!important;padding:0 calc(var(--bside) + max(env(safe-area-inset-left),env(safe-area-inset-right))) calc(12px + env(safe-area-inset-bottom)) calc(var(--bside) + max(env(safe-area-inset-left),env(safe-area-inset-right)));background:none!important;box-shadow:none!important;pointer-events:none}
 body.mobst .wact{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:nowrap}
@@ -833,7 +840,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="30.11.2026 17:34";
+var BUILD="01.12.2026 09:58";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -1855,7 +1862,7 @@ function makeLeaf(d,ph,box,edit,custom,cls){
   else{
     // строка текста не длиннее примерно 80 знаков: лишняя ширина уходит в правое поле
     var right=Math.max(44,box.w-84-1000);cw=box.w-84-right;ch=box.h-34-28;
-    pcs=' style="width:'+cw+'px"';
+    pcs=' style="width:'+(cw+68)+'px"';
   }
   var inner;
   if(custom)inner=custom;
@@ -3927,7 +3934,7 @@ renderNav();
   if("serviceWorker" in navigator){
     // страница берётся из сети, когда она есть; если новая версия пришла, пока дневник открыт, читатель нажимает «Обновить»,
     // а на экране входа обновление применяется само
-    var MYV="dnevniki-"+"30.11.2026 17:34".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
+    var MYV="dnevniki-"+"01.12.2026 09:58".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
     var reload=function(){try{if(window.__beforeUpdate)window.__beforeUpdate()}catch(e){}location.reload()};
     var offer=function(){
       var lk=document.getElementById("lock"),inp=lk&&lk.querySelector("input");
