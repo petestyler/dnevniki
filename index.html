@@ -815,7 +815,7 @@ body.mobst.hasact #toast,body.mobst.haswact #toast{bottom:calc(74px + env(safe-a
 body.mobst.mobls.hasact #toast,body.mobst.mobls.haswact #toast{bottom:calc(66px + env(safe-area-inset-bottom))}
 body.mobst #toast.top{top:calc(var(--toph) + 8px);bottom:auto}
 body.mobst .kmenu{max-width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))}
-/* лента найденного и избранного: жёлтые стрелки, значок источника со счётчиком и крестик */
+/* лента найденного и избранного: жёлтые значки стрелок, значок источника со счётчиком и крестик */
 .feedc{display:flex;align-items:center;height:42px;border-radius:999px;background:rgba(24,24,24,.94);border:1.5px solid rgba(242,214,73,.75);box-shadow:0 4px 14px rgba(0,0,0,.4);flex:0 0 auto}
 .feedc button{position:relative;height:100%;border:0;background:none;color:#f2d649;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;cursor:pointer;border-radius:999px;font:600 15px/1 var(--ui);transition:background .2s,opacity .2s}
 .feedc button::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
@@ -826,14 +826,15 @@ body.mobst .kmenu{max-width:calc(100vw - 16px - env(safe-area-inset-left) - env(
 .feedc #fx svg{width:13px;height:13px}
 .feedc b{font-weight:600;font-variant-numeric:tabular-nums;color:#f4ecd6;white-space:nowrap}
 .feedc i{font-style:normal;opacity:.5;margin:0 4px}
-.acts.feed .cam.nav,.dk .acts.feed .cam.nav,body.mobst #actw .acts.feed .cam.nav,body.mobst #actw .acts.feed .cam.nav:hover{background:#f2d649;color:#1b160c;border:1.5px solid #f2d649}
-.acts.feed .cam.nav[disabled],.dk .acts.feed .cam.nav[disabled],body.mobst #actw .acts.feed .cam.nav[disabled]{opacity:1;background:rgba(24,24,24,.92);color:rgba(242,214,73,.3);border:1.5px solid rgba(242,214,73,.3);box-shadow:none}
+.acts.feed .cam.nav,.dk .acts.feed .cam.nav,body.mobst #actw .acts.feed .cam.nav,body.mobst #actw .acts.feed .cam.nav:hover{color:#f2d649}
+body.mobst #actw .acts.feed .cam.nav[disabled]{color:rgba(242,214,73,.3)}
 body.mobst #actw .feedc{position:absolute;left:50%;bottom:100%;margin-bottom:10px;transform:translateX(-50%);pointer-events:auto}
 body.mobst.hasfeed #main{padding-bottom:calc(144px + env(safe-area-inset-bottom))}
 body.mobst.mobls #actw .feedc{left:calc(12px + env(safe-area-inset-left));transform:none;bottom:calc(10px + env(safe-area-inset-bottom));margin:0}
 body.mobst.mobls.hasfeed #main{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 @media (max-width:759px){body.mobst.mobls #actw .feedc{bottom:calc(100% + 6px)}body.mobst.mobls.hasfeed #main{padding-bottom:calc(126px + env(safe-area-inset-bottom))}}
-.acts.fdon .cam.nav:not([disabled]){animation:feedPop .42s cubic-bezier(.3,1.5,.5,1) both}
+.acts.fdon .cam.nav:not([disabled]){animation:feedOnIc .45s ease-out}
+.acts.fdon .cam.nav:not([disabled]) svg{animation:feedPop .42s cubic-bezier(.3,1.5,.5,1) both}
 .acts.fdon .feedc{animation:feedIn .32s var(--ease) both}
 body.mobst:not(.mobls) #actw .acts.fdon .feedc{animation-name:feedInC}
 .feedc.out{animation:feedOut .19s ease-in forwards!important;pointer-events:none}
@@ -842,13 +843,14 @@ body.mobst:not(.mobls) #actw .feedc.out{animation-name:feedOutC!important}
 #dbar .acts.feed.tight{gap:6px}
 #dbar .acts.feed.tight .pill{width:auto;padding:0 12px}
 #dbar .acts.feed.tight .cam{width:46px;height:46px}
-@keyframes feedPop{from{transform:scale(.8)}to{transform:scale(1)}}
+@keyframes feedPop{from{transform:scale(.65)}to{transform:scale(1)}}
 @keyframes feedIn{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes feedOut{to{opacity:0;transform:translateY(8px) scale(.85)}}
 @keyframes feedInC{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes feedOutC{to{opacity:0;transform:translateX(-50%) translateY(8px) scale(.85)}}
-@keyframes feedOffBtn{from{background:#f2d649;color:#1b160c}}
-@media(prefers-reduced-motion:reduce){.acts .feedc,.acts .cam.nav{animation:none!important}}
+@keyframes feedOffBtn{from{color:#f2d649}}
+@keyframes feedOnIc{from{color:#e6dcc2}}
+@media(prefers-reduced-motion:reduce){.acts .feedc,.acts .cam.nav,.acts .cam.nav svg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -874,7 +876,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="01.12.2026 20:38";
+var BUILD="01.12.2026 21:43";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -4050,7 +4052,7 @@ renderNav();
   if("serviceWorker" in navigator){
     // страница берётся из сети, когда она есть; если новая версия пришла, пока дневник открыт, читатель нажимает «Обновить»,
     // а на экране входа обновление применяется само
-    var MYV="dnevniki-"+"01.12.2026 20:38".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
+    var MYV="dnevniki-"+"01.12.2026 21:43".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
     var reload=function(){try{if(window.__beforeUpdate)window.__beforeUpdate()}catch(e){}location.reload()};
     var offer=function(){
       var lk=document.getElementById("lock"),inp=lk&&lk.querySelector("input");
