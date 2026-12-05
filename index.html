@@ -460,10 +460,14 @@ textarea#ed:focus,textarea#ed:focus-visible{outline:none;box-shadow:none}
 html.kbnav .res:focus-visible{outline:2px solid #b89a3a;outline-offset:-2px}
 /* результат, с которого вернулись: два мягких вспыхивания, потом едва заметная подсветка */
 /* день, с которого вернулись: два мягких вспыхивания цветом обычной подсветки, потом ничего не остаётся */
-.res.here{animation:resHere 1.6s cubic-bezier(.45,0,.55,1) backwards}
-.res:has(+ .res.here){animation:resHereLine 1.6s cubic-bezier(.45,0,.55,1) backwards}
-@keyframes resHere{0%{background:rgba(241,231,203,0);border-bottom-color:var(--line)}12%{border-bottom-color:transparent}25%{background:#f1e7cb}50%{background:rgba(241,231,203,0)}75%{background:#f1e7cb}88%{border-bottom-color:transparent}100%{background:rgba(241,231,203,0);border-bottom-color:var(--line)}}
-@keyframes resHereLine{0%{border-bottom-color:var(--line)}12%,88%{border-bottom-color:transparent}100%{border-bottom-color:var(--line)}}
+/* день, с которого вернулись: плавно подсвечен цветом обычной подсветки и держится, пока человек не начнёт листать; линии вокруг скрыты */
+.res.here{background:#f1e7cb;border-bottom-color:transparent;animation:resHere .55s ease-out backwards}
+.res:has(+ .res.here){border-bottom-color:transparent;animation:resHereLine .55s ease-out backwards}
+.res.here.off{background:transparent;border-bottom-color:var(--line);transition:background .6s ease,border-bottom-color .6s ease}
+.res:has(+ .res.here.off){border-bottom-color:var(--line);transition:border-bottom-color .6s ease}
+.res.here.off:hover{background:#f1e7cb}
+@keyframes resHere{from{background:rgba(241,231,203,0);border-bottom-color:var(--line)}}
+@keyframes resHereLine{from{border-bottom-color:var(--line)}}
 @media(prefers-reduced-motion:reduce){.res.here,.res:has(+ .res.here){animation:none}}
 .res .dt{font:italic 600 27px var(--disp)}
 .snip{font:400 17px/1.5 var(--read);color:#4a3f2c;margin-top:3px;user-select:text;-webkit-user-select:text}
@@ -887,7 +891,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="05.12.2026 20:43";
+var BUILD="05.12.2026 23:11";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -2639,7 +2643,26 @@ function resFocus(sc){
   var y=0,x=e;while(x&&x!==sc&&sc.contains(x)){y+=x.offsetTop;x=x.offsetParent}
   if(x!==sc){y=e.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop}
   sc.scrollTop=Math.max(0,Math.round(y-sc.clientHeight*0.35+e.offsetHeight/2));
-  if(FLYING)e.style.animationDelay=Math.round(FLYD*(window.__flySlow||1)*0.75)+"ms";   // мигание после того, как папка поиска долетит
+  if(FLYING){var dl=Math.round(FLYD*(window.__flySlow||1)*0.75)+"ms",pv=e.previousElementSibling;e.style.animationDelay=dl;if(pv)pv.style.animationDelay=dl}   // подсветка проявляется, когда папка поиска долетит
+  holdHere(sc,e);
+}
+// подсветка держится, пока человек не начнёт листать: заметный сдвиг прокрутки, колесо, клавиши. Движение мыши и касание без прокрутки её не снимают.
+// Собственная установка позиции при возврате сдвига не даёт: точка отсчёта берётся уже после неё.
+var HOLD=null;
+function holdHere(sc,e){
+  if(HOLD)HOLD(true);
+  var y0=sc.scrollTop,done=false,t0=Date.now(),grace=(FLYING?FLYD*(window.__flySlow||1):0)+350;   // пока папка долетает и список встаёт, сдвиги не считаются листанием
+  function off(now){
+    if(done)return;done=true;HOLD=null;
+    sc.removeEventListener("scroll",onS);removeEventListener("wheel",onW,true);removeEventListener("keydown",onK,true);
+    if(now||!e.isConnected)return;
+    e.classList.add("off");setTimeout(function(){e.classList.remove("here","off")},650);
+  }
+  function onS(){if(Date.now()-t0<grace){y0=sc.scrollTop;return}if(Math.abs(sc.scrollTop-y0)>6)off()}
+  function onW(ev){if(ev.deltaY||ev.deltaX)off()}
+  function onK(ev){if(!/^(Shift|Control|Alt|Meta|Tab|CapsLock)$/.test(ev.key))off()}
+  sc.addEventListener("scroll",onS,{passive:true});addEventListener("wheel",onW,{capture:true,passive:true});addEventListener("keydown",onK,true);
+  HOLD=off;
 }
 function resultsHtml(R){
   var f=R.f,h="";
@@ -4087,7 +4110,7 @@ renderNav();
   if("serviceWorker" in navigator){
     // страница берётся из сети, когда она есть; если новая версия пришла, пока дневник открыт, читатель нажимает «Обновить»,
     // а на экране входа обновление применяется само
-    var MYV="dnevniki-"+"05.12.2026 20:43".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
+    var MYV="dnevniki-"+"05.12.2026 23:11".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
     var reload=function(){try{if(window.__beforeUpdate)window.__beforeUpdate()}catch(e){}location.reload()};
     var offer=function(){
       var lk=document.getElementById("lock"),inp=lk&&lk.querySelector("input");

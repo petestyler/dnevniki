@@ -1,5 +1,5 @@
 // кэш оболочки: страница берётся из сети (с запасом из кэша, когда сети нет); новая версия вступает в силу сразу
-var C="dnevniki-05122026-2043";
+var C="dnevniki-05122026-2311";
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-180.png"].map(function(u){return new Request(u,{cache:"reload"})}))}))});
 self.addEventListener("message",function(e){if(e.data==="skip")self.skipWaiting();if(e.data==="v"&&e.source)e.source.postMessage({v:C})});
 // версии старше этой сами не перезагружаются: их экран входа (когда подключения ещё нет) перезагружает новый worker
