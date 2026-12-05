@@ -891,7 +891,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="05.12.2026 23:11";
+var BUILD="06.12.2026 02:45";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -1570,10 +1570,10 @@ $("stage").addEventListener("click",function(e){
   if(isOvOpen($("calpop"))||isOvOpen($("modal"))||isOvOpen($("zoom"))||document.querySelector(".kmenu"))return;
   var t=e.target;if(t.closest&&t.closest(".fold,.leaf,#dbar,button,a,input,textarea,.pic,#zoom,#modal,#calpop"))return;
   if(S.mode==="res"){closeSearch();return}
-  if(S.mode==="day")showNav();
+  if(S.mode==="day"&&!feedBack())showNav();
 });
 // ярлычок открытой папки возвращает к стопке
-$("stack").addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#rd path.tz")){e.stopPropagation();if($("rd").classList.contains("sf"))closeSearch();else showNav()}},true);
+$("stack").addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#rd path.tz")){e.stopPropagation();if($("rd").classList.contains("sf"))closeSearch();else if(S.edit||!feedBack())showNav()}},true);
 
 /* выбор дня: сама папка выезжает из своей ячейки стопки вправо с поворотом на 90 градусов, остальные синхронно уходят влево;
    меню месяцев съезжает вниз по папке, лист дня с уже готовым текстом выезжает на место меню и накрывает его */
@@ -1714,6 +1714,13 @@ function feedExit(){
   var c=document.querySelector(".feedc");
   if(c&&!REDUCE.matches){c.classList.add("out");setTimeout(fin,190)}else fin();
 }
+// день открыт из списка поиска или избранного: вернуться к этому списку на то же место, строка дня подсвечена
+function feedBack(){
+  if(feedAt(curDay)<0||!FEED.list)return false;
+  if(!S.results||!!S.results.fav!==FEED.fav){S.results=FEED.list;shown=LIM}
+  RESAT=curDay?curDay.d:null;var ri=-1;S.results.res.some(function(r,i){if(r.d&&r.d.d===RESAT){ri=i;return true}});if(ri>=0)shown=Math.max(shown,ri+LIM);else RESAT=null;
+  showResults();return true;
+}
 function palStyle(y){var c=pal(y);return "--fc:"+c[0]+";--tc:"+c[1]}
 function ftabHtml(y,srch){
   if(!G.mob)return "";
@@ -1834,11 +1841,7 @@ function renderBar(fromFly){
     var pk=dkey(S.y,S.m,S.d),pr=DAYS.filter(function(x){return x.d<pk}).pop(),nx=DAYS.filter(function(x){return x.d>pk})[0];
     if(pr){$("tl").disabled=false;go("tl",function(){openDay(pr.d)})}if(nx){$("tr").disabled=false;go("tr",function(){openDay(nx.d)})}}
   else{go("tl",function(){goDay(-1)});go("tr",function(){goDay(1)})}
-  go("back",function(){
-    if(!S.results||!!S.results.fav!==FEED.fav){S.results=FEED.list;shown=LIM}
-    // список откроется на открытом сейчас дне, он слегка выделен
-    RESAT=curDay?curDay.d:null;var ri=-1;S.results.res.some(function(r,i){if(r.d&&r.d.d===RESAT){ri=i;return true}});if(ri>=0)shown=Math.max(shown,ri+LIM);else RESAT=null;
-    showResults()});go("fx",feedExit);go("cp",doCopy);go("ee",function(){S.edit=true;showDay(true)});go("addph",addPhoto);go("favb",favStar);if(!curDay&&$("favb"))$("favb").disabled=true;
+  go("back",feedBack);go("fx",feedExit);go("cp",doCopy);go("ee",function(){S.edit=true;showDay(true)});go("addph",addPhoto);go("favb",favStar);if(!curDay&&$("favb"))$("favb").disabled=true;
   go("cn",function(){S.edit=false;showDay(true)});go("sv",doSave);go("dl",downloadCopy);
   go("emic",function(){
     var ta=$("ed");
@@ -2810,6 +2813,7 @@ document.addEventListener("click",function(e){
     if(fo&&fo.classList.contains("srch")){closeSearch();return}
     var ty=ft.getAttribute("data-y")||(fo&&fo.getAttribute("data-y"));
     if(S.mode==="write"){leaveWrite();S.mode="day";var yi=YEARS.indexOf(String(ty));showNav(yi>=0?yi:0);return}
+    if(!S.edit&&S.mode==="day"&&feedBack())return;
     S.edit=false;showNav();return;
   }
   if(G.mob&&S.mode==="res"&&!isNav()){
@@ -4110,7 +4114,7 @@ renderNav();
   if("serviceWorker" in navigator){
     // страница берётся из сети, когда она есть; если новая версия пришла, пока дневник открыт, читатель нажимает «Обновить»,
     // а на экране входа обновление применяется само
-    var MYV="dnevniki-"+"05.12.2026 23:11".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
+    var MYV="dnevniki-"+"06.12.2026 02:45".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
     var reload=function(){try{if(window.__beforeUpdate)window.__beforeUpdate()}catch(e){}location.reload()};
     var offer=function(){
       var lk=document.getElementById("lock"),inp=lk&&lk.querySelector("input");
