@@ -866,6 +866,196 @@ body.mobst:not(.mobls) #actw .feedc.out{animation-name:feedOutC!important}
 @keyframes feedOffBtn{from{color:#f2d649}}
 @keyframes feedOnIc{from{color:#e6dcc2}}
 @media(prefers-reduced-motion:reduce){.acts .feedc,.acts .cam.nav,.acts .cam.nav svg{animation:none!important}}
+
+/* ---------- единый дизайн-код: без обводок, тон и скругление как у строки поиска (#q) ---------- */
+:root{--winr:25px;--wins:#1a1a1a;--wint:rgba(255,255,255,.07);--winth:rgba(255,255,255,.13)}
+#q{padding:13px 98px 13px 52px}
+#q:not(:placeholder-shown){padding-right:138px}
+#aiBtn{right:5px;top:5px}
+#calBtn{right:48px;top:5px}
+#qx{right:91px;top:5px}
+#aiBtn .ic-send{position:absolute;opacity:0;transform:scale(.72);transition:opacity .22s var(--ease),transform .34s var(--sp)}
+#aiBtn .ic-ai{transition:opacity .22s var(--ease),transform .34s var(--sp)}
+#aiBtn.ready{background:#efe8d6;color:#1a1a1a}
+#aiBtn.ready:hover{background:#fff8e8}
+#aiBtn.ready .ic-ai{opacity:0;transform:scale(.68)}
+#aiBtn.ready .ic-send{opacity:1;transform:none}
+#aiBtn.busy{background:#efe8d6;color:#1a1a1a;pointer-events:none;animation:aiPulse 1.3s ease-in-out infinite}
+#aiBtn.busy .ic-ai{opacity:1;transform:scale(.92)}
+#aiBtn.busy .ic-send{opacity:0;transform:scale(.7)}
+@keyframes aiPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.62;transform:scale(.94)}}
+
+/* календарь: тот же цвет, стиль и радиус (25px), что у строки поиска; без каёмки; концентричные отступы */
+.calpop{right:84px;width:330px;background:var(--wins);color:#efe8d6;border:0;border-radius:var(--winr);padding:10px 10px 11px;box-shadow:0 22px 54px rgba(0,0,0,.68)}
+.calh{gap:5px;margin-bottom:8px}
+.calh .t{font:600 14px var(--ui);letter-spacing:.1em;color:#efe8d6}
+.calpop .nb{width:36px;height:36px;border:0;background:var(--wint);color:#efe8d6;font-size:15px}
+.calpop .nb:hover{background:var(--winth)}
+.calpop .grid{gap:4px}
+.calpop .grid .wd{color:#8c8470;font:500 12px var(--ui);padding:3px 0 4px}
+.calpop .grid button{border:0;color:#efe8d6;font:500 15px var(--ui)}
+.calpop .grid button.has{background:var(--wint)}
+.calpop .grid button.no{color:#6f6a5b}
+.calpop .grid button.sel{background:#efe8d6;color:#1a1a1a;font-weight:600}
+.calpop .grid button:hover:not(.sel){background:var(--winth)}
+
+/* экран загрузки и входа (#lock): без рамки, тон и радиус как у строки поиска */
+#lock{background:radial-gradient(120% 80% at 50% 0%,#121212 0%,#050505 62%)}
+#lock .lk{background:var(--wins);background-image:none;color:#ededeb;border:0;border-radius:var(--winr);padding:32px 28px 24px;box-shadow:0 26px 68px rgba(0,0,0,.72)}
+#lock .mhead{padding:0 0 4px}
+#lock .mhead h2{font:600 40px/1.05 var(--disp);letter-spacing:.005em;color:#efe8d6;text-shadow:none}
+#lock .lksheet{padding:18px 0 0}
+#lock p,#lock .lkhint{font:400 15px/1.5 var(--ui);color:#a8a8a3}
+#lock input{border:0;border-radius:999px;background:var(--wint);color:#ededeb;font:400 16px var(--ui);box-shadow:none}
+#lock input::placeholder{color:#77776f}
+#lock input:focus{border:0;background:var(--winth);box-shadow:none}
+#lock button{border:0;border-radius:999px;background:#efe8d6;color:#1a1a1a;font:600 15px var(--ui);box-shadow:none}
+#lock button:hover{background:#fff8e8;border:0}
+#lock button.lksub{background:transparent;color:#a8a8a3;font-weight:500}
+#lock button.lksub:hover{background:var(--wint);color:#ededeb}
+
+/* модальные окна и настройки: без рамок, перетекающая линза, выезжающая версия, единый тон #1a1a1a */
+.modal{background:rgba(0,0,0,.64);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mcard,.mcard.mset{border:0;border-radius:var(--winr);background:var(--wins);background-image:none;color:#ededeb;box-shadow:0 28px 76px rgba(0,0,0,.74);isolation:isolate}
+.mcard .mhead{padding:22px 18px 8px 28px;align-items:center;background:var(--wins);position:relative;z-index:2}
+.mcard .mhead h2{font:600 36px/1 var(--disp);letter-spacing:.005em;color:#efe8d6;text-shadow:none}
+.mcard .mx{width:40px;height:40px;border:0;background:var(--wint);color:#d9d9d4;font-size:16px;box-shadow:none}
+.mcard .mx:hover{background:var(--winth)}
+.mcard .msheet{padding:6px 28px 28px;background:var(--wins);position:relative;z-index:1;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+.mcard .msheet::-webkit-scrollbar{display:none}
+.mcard .setsec,.mcard #acc,.mcard #acc + .setsec{border-top:1px solid rgba(255,255,255,.07);margin:22px 0 0;padding-top:20px}
+.mcard .msheet>.sfirst{border-top:0;margin-top:4px;padding-top:4px}
+.mcard .setsec h3,.mcard .vsec h3{font:600 12px/1.2 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#8e8e88;margin:0 0 10px}
+.mcard .vsec h3{margin-top:10px}
+.mcard .mt2,.mcard .setsec .mt2{font:400 15px/1.5 var(--ui);color:#b8b8b1;margin:0 0 14px}
+.mcard .pst{font:400 14px/1.45 var(--ui);color:#8e8e88}
+.mcard .pill,.mcard .msheet .pill{border:0;box-shadow:none;background:var(--wint);color:#ededeb;font:500 15px/1 var(--ui);transition:background .22s,transform .15s}
+.mcard .msheet .pill:hover{background:var(--winth);border:0;transform:none}
+.mcard .msheet .pill:active{transform:scale(.98)}
+.mcard .msheet .pill.pri{background:#efe8d6;color:#1a1a1a}
+.mcard .msheet .pill.pri:hover{background:#fff8e8}
+.mcard .msheet .pill.dng{background:rgba(220,70,55,.16);color:#ff8d7a}
+.mcard .msheet .pill.dng:hover{background:rgba(220,70,55,.26)}
+.mcard .msheet .pill:disabled{background:rgba(255,255,255,.05);color:#77776f}
+.mcard .fld{border:0;border-radius:999px;background:var(--wint);color:#ededeb;font:400 15px var(--ui);padding:12px 18px;box-shadow:none}
+.mcard .fld::placeholder{color:#77776f}
+.mcard .fld:focus{border:0;background:var(--winth);box-shadow:none}
+.mcard .prog{background:rgba(255,255,255,.08);height:6px;border-radius:3px}
+.mcard .vch{position:relative;gap:4px;padding:4px;border-radius:18px;background:rgba(255,255,255,.045)}
+.mcard .vopt,.mcard .vopt.on{position:relative;z-index:1;border:0;background:transparent;box-shadow:none;border-radius:14px;padding:12px 14px;transition:color .3s}
+.mcard .vopt b{font:600 15px var(--ui);color:#a8a8a3;transition:color .3s}
+.mcard .vopt span{font:400 13.5px/1.4 var(--ui);color:#77776f;transition:color .3s}
+.mcard .vopt.on b{color:#f4f4f1}.mcard .vopt.on span{color:#b8b8b1}
+.mcard .vopt:not(.on):hover b{color:#d9d9d4}
+.vlens{position:absolute;top:4px;bottom:4px;z-index:0;border-radius:14px;background:rgba(255,255,255,.11);box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:left .56s cubic-bezier(.22,1,.36,1),right .56s cubic-bezier(.22,1,.36,1),opacity .3s}
+.mcard #acc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px}
+.mcard #acc h3{margin:0}.mcard #acc .acts{margin:0}.mcard #acc .mt2{flex-basis:100%;margin:10px 0 0;order:5}
+.mcard #acc .mt2 + .acts{order:6;margin-top:10px}.mcard #acc .pst{flex-basis:100%;order:9}.mcard #acc .pst:empty{display:none}
+.mcard .vver{display:none}
+.mfoot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;align-items:baseline;gap:10px;padding:14px 28px 16px;font:500 11px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#77776f;background:linear-gradient(180deg,rgba(26,26,26,0),rgba(26,26,26,.94) 48%);transform:translateY(105%);opacity:0;transition:transform .45s cubic-bezier(.4,0,1,1),opacity .45s}
+.mfoot b{font-weight:600;color:#a8a8a3}
+.mfoot.on{transform:none;opacity:1;transition:transform .74s cubic-bezier(.16,1,.3,1),opacity .74s}
+.mcard.hasfoot .msheet{padding-bottom:58px}
+
+/* прочие всплывающие элементы: никаких рамок */
+.kmenu{background:var(--wins);border:0;border-radius:var(--winr);padding:8px;box-shadow:0 18px 46px rgba(0,0,0,.68)}
+.kmenu button{background:var(--wint);border:0;border-radius:17px;color:#ededeb}
+.kmenu button:hover{background:var(--winth)}
+#toast{background:var(--wins);color:#ededeb;border:0;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.64)}
+#tohome,#upd{background:var(--wins);color:#ededeb;border:0;border-radius:var(--winr);box-shadow:0 22px 54px rgba(0,0,0,.68)}
+#tohome #thx,#upd #updno{background:var(--wint);color:#ededeb}
+.feedc{background:var(--wins);border:0;box-shadow:0 8px 24px rgba(0,0,0,.48)}
+.feedc #fx{border-left:1px solid rgba(255,255,255,.08)}
+body.mobst #actw .cam,body.mobst .wact .cam,body.mobst #actw .cam[disabled],body.mobst .wact .cam[disabled],body.mobst #actw .cam.svb,body.mobst .wact .cam.svb,body.mobst #actw .cam.ok{border:0}
+
+/* мобильная адаптация нового дизайн-кода и кнопки Gemini */
+body.mobst{--winr:21px}
+body.mobst.mobls{--winr:19px}
+body.mobst #q{padding:0 76px 0 38px}
+body.mobst #q:not(:placeholder-shown){padding-right:110px}
+body.mobst #aiBtn{right:3px;top:4px;width:34px;height:34px}
+body.mobst #calBtn{right:39px;top:4px}
+body.mobst #qx{right:75px;top:4px}
+body.mobst.mobls #q{padding:0 72px 0 36px}
+body.mobst.mobls #q:not(:placeholder-shown){padding-right:104px}
+body.mobst.mobls #aiBtn{right:3px;top:3px;width:32px;height:32px}
+body.mobst.mobls #calBtn{right:37px;top:3px}
+body.mobst.mobls #qx{right:71px;top:3px}
+@media (max-width:359px){
+  body.mobst:not(.mobls) #aiBtn{width:32px;height:32px;top:3px;right:3px}
+  body.mobst:not(.mobls) #calBtn{right:37px}
+  body.mobst:not(.mobls) #qx{right:71px}
+}
+body.mobst .calpop{border-radius:var(--winr);padding:9px 9px 10px}
+body.mobst.mobls .calpop{border-radius:var(--winr);padding:8px}
+body.mobst .mcard,body.mobst #lock .lk{border-radius:var(--winr)}
+body.mobst .mcard .mhead{padding:18px 14px 4px 20px}
+body.mobst .mcard .mhead h2{font-size:32px}
+body.mobst .mcard .msheet{padding:6px 20px 24px}
+body.mobst .mfoot{padding:12px 20px 14px}
+body.mobst .mcard .vch{flex-direction:column}
+
+/* ---------- папка ответа Gemini ---------- */
+.ai-wrap{padding:4px 0 18px;color:var(--ink)}
+.ai-wrap svg{position:static;left:auto;top:auto;flex:none;display:block;overflow:visible}
+.ai-head{margin:0 0 18px}
+.ai-kicker{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#7b6f55;margin-bottom:8px}
+.ai-kicker svg{width:13px;height:13px}
+.ai-q{font:600 30px/1.15 var(--disp);color:var(--ink);margin:0}
+.ai-meta{font:400 13.5px/1.4 var(--ui);color:#7b6f55;margin-top:8px}
+.ai-ans{font:400 18px/1.64 var(--read);color:var(--ink)}
+.ai-ans p{margin:0 0 13px}
+.ai-ans p:last-child{margin-bottom:0}
+.ai-ans ul{margin:0 0 14px;padding-left:20px}
+.ai-ans li{margin:0 0 7px}
+.ai-ans blockquote{margin:12px 0 14px;padding:4px 0 4px 16px;border-left:2px solid rgba(33,27,16,.24);color:#463b26;font-style:italic}
+.ai-ans strong{font-weight:700;color:#141008}
+.ai-dchip{display:inline-flex;align-items:center;gap:4px;padding:1px 10px 2px;margin:0 2px;border:0;border-radius:999px;background:rgba(33,27,16,.09);color:#1b160c;font:600 13.5px/1.55 var(--ui);cursor:pointer;vertical-align:baseline;transition:background .2s,transform .15s}
+.ai-dchip:hover{background:rgba(33,27,16,.17)}
+.ai-dchip:active{transform:scale(.96)}
+.ai-load{padding:18px 0 10px}
+.ai-dots{display:inline-flex;gap:7px;align-items:center;margin-bottom:12px}
+.ai-dots span{width:8px;height:8px;border-radius:50%;background:#1a1a1a;opacity:.22;animation:aiDot 1.2s ease-in-out infinite}
+.ai-dots span:nth-child(2){animation-delay:.18s}
+.ai-dots span:nth-child(3){animation-delay:.36s}
+@keyframes aiDot{0%,80%,100%{opacity:.22;transform:scale(.85)}40%{opacity:.85;transform:scale(1.15)}}
+.ai-stage{font:500 15px/1.45 var(--ui);color:#655942}
+.ai-ex-list{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.ai-ex{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 16px;border:0;border-radius:16px;background:rgba(33,27,16,.065);color:var(--ink);font:500 15.5px/1.35 var(--ui);cursor:pointer;transition:background .2s,transform .15s}
+.ai-ex:hover{background:rgba(33,27,16,.12)}
+.ai-ex:active{transform:scale(.99)}
+.ai-ex svg{width:16px;height:16px;flex:none;opacity:.5}
+.ai-refs{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.ai-refs-t{font:600 11.5px/1.2 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#7b6f55;margin:0 0 8px}
+.ai-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ai-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:999px;background:rgba(33,27,16,.085);color:var(--ink);font:600 14.5px/1 var(--ui);cursor:pointer;transition:background .2s,transform .15s}
+.ai-btn:hover{background:rgba(33,27,16,.15)}
+.ai-btn:active{transform:scale(.97)}
+.ai-btn.pri{background:#1a1a1a;color:#efe8d6}
+.ai-btn.pri:hover{background:#2a2a2a}
+
+/* суперстильная карточка ошибки (VPN / нет ключа / лимит) в дизайн-коде #1a1a1a без обводок */
+.ai-err{margin-top:8px;padding:28px 26px 24px;border:0;border-radius:var(--winr);background:var(--wins);color:#ededeb;box-shadow:0 20px 52px rgba(0,0,0,.28)}
+.ai-err-ic{width:46px;height:46px;border-radius:50%;background:var(--wint);color:#efe8d6;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ai-err-ic svg{width:22px;height:22px}
+.ai-err h3{font:600 30px/1.1 var(--disp);color:#efe8d6;margin:0 0 10px;letter-spacing:.005em}
+.ai-err p{font:400 15px/1.52 var(--ui);color:#a8a8a3;margin:0 0 20px;max-width:460px}
+.ai-err-acts{display:flex;flex-wrap:wrap;gap:10px}
+.ai-err .ai-ebtn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border:0;border-radius:999px;font:600 14.5px/1 var(--ui);cursor:pointer;transition:background .2s,transform .15s}
+.ai-err .ai-ebtn:active{transform:scale(.97)}
+.ai-err .ai-ebtn.pri{background:#efe8d6;color:#1a1a1a}
+.ai-err .ai-ebtn.pri:hover{background:#fff8e8}
+.ai-err .ai-ebtn.sec{background:var(--wint);color:#ededeb}
+.ai-err .ai-ebtn.sec:hover{background:var(--winth)}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);font:500 12.5px/1 var(--ui);color:#b8b8b1;margin-bottom:12px}
+.ai-badge i{width:7px;height:7px;border-radius:50%;background:#3fb950;display:inline-block}
+.ai-badge.off i{background:#8e8e88}
+@media (max-width:600px){
+  .ai-q{font-size:25px}
+  .ai-ans{font-size:17px}
+  .ai-err{padding:22px 20px 20px}
+  .ai-err h3{font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -891,7 +1081,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="06.12.2026 02:45";
+var BUILD="11.12.2026 23:12";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -1076,6 +1266,10 @@ function favRemove(k,pk){
 /* ---------- состояние ---------- */
 var S={y:2005,m:1,d:1,cy:2005,cm:1,mode:"day",results:null,words:[],edit:false};
 var ICAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+var IAI='<svg class="ic-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5c.8 4.4 4.1 7.7 8.5 8.5-4.4.8-7.7 4.1-8.5 8.5-.8-4.4-4.1-7.7-8.5-8.5 4.4-.8 7.7-4.1 8.5-8.5z"/></svg>';
+var ISEND='<svg class="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5V5.5M6.5 11L12 5.5 17.5 11"/></svg>';
+var IVPN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>';
+var IKEY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="12" r="4"/><path d="M12.5 12H21M17.5 12v3M20.5 12v2.2"/></svg>';
 var ISTAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.7l2.55 5.2 5.7.8-4.15 4 1 5.7L12 16.7 6.9 19.4l1-5.7-4.15-4 5.7-.8z"/></svg>';
 var ICAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.3" r="3.6"/></svg>';
 var IPEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5 4 20z"/><path d="M13.5 7l3 3"/></svg>';
@@ -1086,7 +1280,7 @@ var IMENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 /* ---------- каркас ---------- */
 $("app").innerHTML=
  '<div id="top"><button class="ib" id="writeBtn" title="Продолжить дневник" aria-label="Продолжить дневник">'+IPEN+'</button>'+
- '<div class="sbox"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Найти слово или дату"><button id="qx" aria-label="Очистить">✕</button><button class="ib sm" id="favBtn" title="Избранное" aria-label="Избранное">'+ISTAR+'</button><button class="ib sm" id="calBtn" title="Календарь" aria-label="Календарь">'+ICAL+'</button></div>'+
+ '<div class="sbox"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Найти или спросить у дневника"><button id="qx" aria-label="Очистить">✕</button><button class="ib sm" id="favBtn" title="Избранное" aria-label="Избранное">'+ISTAR+'</button><button class="ib sm" id="calBtn" title="Календарь" aria-label="Календарь">'+ICAL+'</button><button class="ib sm" id="aiBtn" title="Спросить у Gemini" aria-label="Спросить у Gemini">'+IAI+ISEND+'</button></div>'+
  '<button class="ib" id="setBtn" title="Настройки" aria-label="Настройки">'+IGEAR+'</button>'+
  '<div class="calpop" id="calpop" hidden><div class="calh"><button class="nb" id="cpy" title="Год назад">«</button><button class="nb" id="cpm" title="Месяц назад">‹</button><div class="t" id="ct"></div><button class="nb" id="cnm" title="Месяц вперёд">›</button><button class="nb" id="cny" title="Год вперёд">»</button></div><div class="calsheet"><div class="grid" id="cg"></div></div></div>'+
  '</div><div id="stage"><div id="main"><div id="view"></div></div><div id="stack"></div></div>';
@@ -1199,7 +1393,7 @@ window.addEventListener("popstate",function(){
     else if(!closeOv(top.el,{reason:"pop",fromPop:true}))break;
   }
 });
-function syncQx(){var b=$("qx"),q=$("q");if(b&&q)b.classList.toggle("on",!!q.value.trim())}
+function syncQx(){var b=$("qx"),q=$("q"),a=$("aiBtn"),has=!!(q&&q.value.trim());if(b)b.classList.toggle("on",has);if(a)a.classList.toggle("ready",has)}
 function openSec(el){if(!el)return;var was=el.hidden;el.hidden=false;if(was&&!REDUCE.matches){el.classList.remove("secin");void el.offsetWidth;el.classList.add("secin")}}
 
 /* ---------- стопка папок ----------
@@ -1667,9 +1861,9 @@ var curDay=null,FEED=null,BUSY=false;
    FEED={fav, keys: дни в порядке списка, re: что подсвечивать в тексте}; живёт, пока не открыт день другим путём */
 function feedMake(R){
   var keys=[],seen={};
-  R.res.forEach(function(r){var k=r.d&&r.d.d;if(k&&!seen[k]&&BYDATE[k]){seen[k]=1;keys.push(k)}});
-  var w=R.fav?[]:((R.hls&&R.hls.length?R.hls:R.stems)||[]);
-  return keys.length?{list:R,fav:!!R.fav,keys:keys,re:w.length?wordRe(w):null}:null;
+  (R.res||[]).forEach(function(r){var k=r.d&&r.d.d;if(k&&!seen[k]&&BYDATE[k]){seen[k]=1;keys.push(k)}});
+  var w=(R.fav||R.ai)?[]:((R.hls&&R.hls.length?R.hls:R.stems)||[]);
+  return keys.length?{list:R,fav:!!R.fav,ai:!!R.ai,keys:keys,re:w.length?wordRe(w):null}:null;
 }
 function feedAt(d){return FEED&&!FEED.off&&d?FEED.keys.indexOf(d.d):-1}
 function nbr(d,dir){var i=feedAt(d);return i<0?adj(d,dir):(BYDATE[FEED.keys[i+dir]]||null)}
@@ -1717,8 +1911,8 @@ function feedExit(){
 // день открыт из списка поиска или избранного: вернуться к этому списку на то же место, строка дня подсвечена
 function feedBack(){
   if(feedAt(curDay)<0||!FEED.list)return false;
-  if(!S.results||!!S.results.fav!==FEED.fav){S.results=FEED.list;shown=LIM}
-  RESAT=curDay?curDay.d:null;var ri=-1;S.results.res.some(function(r,i){if(r.d&&r.d.d===RESAT){ri=i;return true}});if(ri>=0)shown=Math.max(shown,ri+LIM);else RESAT=null;
+  if(!S.results||!!S.results.fav!==FEED.fav||!!S.results.ai!==!!FEED.ai){S.results=FEED.list;shown=LIM}
+  RESAT=curDay?curDay.d:null;var ri=-1;(S.results.res||[]).some(function(r,i){if(r.d&&r.d.d===RESAT){ri=i;return true}});if(ri>=0)shown=Math.max(shown,ri+LIM);else RESAT=null;
   showResults();return true;
 }
 function palStyle(y){var c=pal(y);return "--fc:"+c[0]+";--tc:"+c[1]}
@@ -2668,6 +2862,7 @@ function holdHere(sc,e){
   HOLD=off;
 }
 function resultsHtml(R){
+  if(R.ai)return aiResultsHtml(R);
   var f=R.f,h="";
   if(R.loose&&R.res.length)h+='<div class="empty" style="font-size:21px;padding:0 0 12px">Такого сочетания слов нет. Показаны дни, где эти слова встречаются по отдельности.</div>';
   if(!R.res.length&&R.noPhrase){
@@ -2849,8 +3044,363 @@ function runSearch(){
 }
 $("q").addEventListener("input",runSearch);
 $("favBtn").onclick=toggleFavView;
-$("q").addEventListener("keydown",function(e){if(e.key==="Enter"){this.blur()}});
+$("q").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){
+    var v=this.value.trim();
+    if(v&&aiLooksLikeQuestion(v)){e.preventDefault();this.blur();askGemini(v);return}
+    this.blur();
+  }
+});
 $("qx").onclick=function(){$("q").value="";runSearch()};
+$("aiBtn").onclick=function(e){
+  e.stopPropagation();
+  closeOv($("calpop"));
+  var v=$("q").value.trim();
+  if(!v){openAiIntro();return}
+  $("q").blur();
+  askGemini(v);
+};
+
+/* ---------- помощник Gemini (бесплатно через Code.gs без VPN, либо напрямую по ключу) ---------- */
+var AI_MODELS_PLAN=["gemini-3.5-flash-lite","gemini-flash-lite-latest","gemini-3.1-flash-lite","gemini-3.5-flash"];
+var AI_MODELS=["gemini-3.5-flash","gemini-3.5-flash-lite","gemini-flash-lite-latest","gemini-3.8-flash","gemini-3.1-flash-lite"];
+var AI_SEQ=0,AI_SRV={checked:false,hasKey:false,v:0};
+var AI_EXAMPLES=[
+  "Сколько раз я писал про футбол?",
+  "Расскажи самый смешной случай за всё время",
+  "Какие поездки запомнились больше всего?",
+  "О чём я чаще всего переживал в дневниках?"
+];
+function aiLocalKey(){return safeLS(function(){return (localStorage.getItem("dn_gem_key")||"").trim()})||""}
+function aiSetLocalKey(k){safeLS(function(){k?localStorage.setItem("dn_gem_key",k.trim()):localStorage.removeItem("dn_gem_key")})}
+function aiLooksLikeQuestion(v){
+  if(/[?？]/.test(v))return true;
+  if(/^(сколько|какой|какая|какие|какое|когда|где|кто|почему|зачем|как\s|что\s|расскажи|найди|отправь|покажи|вспомни|самый|самая|самое|самые|сравни|перечисли|подсчитай)\b/i.test(v))return true;
+  return v.split(/\s+/).filter(Boolean).length>=4;
+}
+function aiFormatDate(k){
+  var p=String(k||"").split("-").map(Number);
+  if(p.length!==3||!p[0])return k;
+  return p[2]+" "+(MONTHS[p[1]-1]||p[1])+" "+p[0];
+}
+function aiFetchTimeout(url,opts,ms){
+  var ctrl=typeof AbortController==="function"?new AbortController():null;
+  var tm=ctrl?setTimeout(function(){try{ctrl.abort()}catch(x){}},ms||28000):0;
+  var o=Object.assign({},opts||{});if(ctrl)o.signal=ctrl.signal;
+  return fetch(url,o).then(function(r){clearTimeout(tm);return r},function(e){clearTimeout(tm);throw e});
+}
+function aiDirectCall(apiKey,mode,question,context,stats,years){
+  var payload,models=mode==="plan"?AI_MODELS_PLAN:AI_MODELS;
+  if(mode==="plan"){
+    payload={
+      systemInstruction:{parts:[{text:"Ты планировщик поиска по личным русскоязычным дневникам. Верни строго JSON без пояснений: {\"terms\":[\"корень1\",\"синоним2\"],\"years\":[],\"intent\":\"count|find|summary|general\"}. В terms дай 6-14 коротких русских основ слов (4-9 букв, без окончаний, в нижнем регистре) по смыслу вопроса и связанных тем. В years укажи только явно названные в вопросе годы (числами), иначе пустой массив []."}]},
+      contents:[{role:"user",parts:[{text:"Доступные годы: "+(years||[]).join(", ")+"\nВопрос: "+question}]}],
+      generationConfig:{responseMimeType:"application/json",temperature:0.1,maxOutputTokens:512}
+    };
+  }else{
+    payload={
+      systemInstruction:{parts:[{text:"Ты внимательный, тактичный и живой помощник по личным дневникам. Отвечай по-русски, опираясь строго на переданные записи и сводку. Не выдумывай события и даты. Каждую упомянутую дату пиши строго в виде [[YYYY-MM-DD]] (например [[2004-06-15]]), чтобы читалка сделала её кликабельной ссылкой. Пиши коротко, ясно, с живыми цитатами из текста дневника, без длинного и короткого тире (используй дефис - или двоеточие). Если вопрос 'сколько раз', сначала назови точное число из сводки и уточни, если часть записей не про эту тему."}]},
+      contents:[{role:"user",parts:[{text:"Вопрос: "+question+(stats?"\n\nСводка поиска:\n"+stats:"")+"\n\nНайденные записи дневника:\n"+(context||"").slice(0,52000)}]}],
+      generationConfig:{temperature:0.35,maxOutputTokens:4096}
+    };
+  }
+  var idx=0,lastErr={ok:false,code:"VPN",error:"Не удалось связаться с Gemini"};
+  function step(){
+    if(idx>=models.length)return Promise.resolve(lastErr);
+    var model=models[idx++],u="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(apiKey);
+    return aiFetchTimeout(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)},26000).then(function(r){
+      return r.text().then(function(raw){
+        var d=null;try{d=JSON.parse(raw)}catch(x){}
+        if(r.status===200&&d&&d.candidates&&d.candidates.length){
+          var parts=(d.candidates[0].content&&d.candidates[0].content.parts)||[];
+          var txt=parts.map(function(p){return p&&!p.thought&&p.text||""}).join("").trim();
+          if(txt)return {ok:true,text:txt,model:model,via:"direct"};
+        }
+        var msg=(d&&d.error&&d.error.message)?String(d.error.message):raw.slice(0,220);
+        if(/location is not supported|failed_precondition|region/i.test(msg))return {ok:false,code:"GEO",error:msg};
+        if(r.status===401||/api key not valid|api_key_invalid|permission_denied/i.test(msg))return {ok:false,code:"BAD_KEY",error:msg};
+        if(r.status===429||/quota|resource_exhausted|rate/i.test(msg)){lastErr={ok:false,code:"QUOTA",error:msg};return step()}
+        if(r.status===404||r.status===503||r.status===500){lastErr={ok:false,code:"TEMP",error:msg};return step()}
+        lastErr={ok:false,code:"API",error:msg||("HTTP "+r.status)};return step();
+      });
+    },function(e){
+      var aborted=e&&e.name==="AbortError";
+      lastErr={ok:false,code:"VPN",error:aborted?"Таймаут соединения":"Нет ответа от сервера Gemini"};
+      return lastErr;
+    });
+  }
+  return step();
+}
+function aiTransport(mode,question,context,stats,years){
+  var lk=aiLocalKey();
+  // Сначала пробуем через наш Google Apps Script (работает без VPN и хранит ключ на сервере)
+  if(SY&&SY.url&&SY.key){
+    var body=JSON.stringify({a:"ask",k:SY.key,mode:mode,question:question,context:context||"",stats:stats||"",years:years||[]});
+    return aiFetchTimeout(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body},35000).then(function(r){
+      return r.text().then(function(raw){
+        var j=null;try{j=JSON.parse(raw)}catch(x){}
+        if(j&&j.ok)return {ok:true,text:j.text,model:j.model||AI_MODELS[0],via:"gas"};
+        // Старый Code.gs (версия < 6) отвечает "имя файла" на неизвестный экшен ask
+        var oldGas=j&&j.error==="имя файла";
+        if((oldGas||(j&&j.code==="NO_KEY"))&&lk)return aiDirectCall(lk,mode,question,context,stats,years);
+        if(oldGas)return {ok:false,code:"OLD_GAS",error:"Нужно обновить скрипт на Google Диске или вставить ключ в настройках"};
+        if(j&&j.code)return j;
+        return {ok:false,code:"VPN",error:"Неожиданный ответ сервера"};
+      });
+    },function(){
+      if(lk)return aiDirectCall(lk,mode,question,context,stats,years);
+      return {ok:false,code:"VPN",error:"Не удалось соединиться с сервером"};
+    });
+  }
+  if(lk)return aiDirectCall(lk,mode,question,context,stats,years);
+  return Promise.resolve({ok:false,code:"NO_KEY",error:"Ключ Gemini не задан"});
+}
+function aiFallbackTerms(q){
+  var stop={сколько:1,раз:1,раза:1,писал:1,записывал:1,написал:1,про:1,мне:1,мой:1,моя:1,мои:1,самый:1,самая:1,самое:1,самые:1,случай:1,история:1,историю:1,время:1,все:1,всё:1,был:1,была:1,было:1,были:1,какой:1,какая:1,какие:1,какое:1,когда:1,где:1,кто:1,как:1,что:1,это:1,там:1,тут:1,очень:1,отправь:1,расскажи:1,найди:1,покажи:1,вспомни:1,дневник:1,дневнике:1,дневниках:1,году:1,года:1,лет:1,чаще:1,всего:1,более:1};
+  var ws=norm(q).split(/[^а-яa-z0-9]+/).filter(function(w){return w.length>=3&&!stop[w]});
+  var out=[];
+  ws.forEach(function(w){
+    var st=w.length>6?w.slice(0,w.length-2):w.length>4?w.slice(0,w.length-1):w;
+    if(st.length>=3&&out.indexOf(st)<0)out.push(st);
+  });
+  return out;
+}
+function aiSelectContext(question,plan){
+  var terms=(plan&&Array.isArray(plan.terms)?plan.terms:[]).map(function(t){return norm(String(t||"")).trim()}).filter(function(t){return t.length>=3});
+  var fb=aiFallbackTerms(question);
+  fb.forEach(function(t){if(terms.indexOf(t)<0)terms.unshift(t)});
+  terms=terms.slice(0,16);
+  var yFilter=(plan&&Array.isArray(plan.years)?plan.years:[]).map(Number).filter(function(y){return y>=1990&&y<=2100});
+  if(!yFilter.length){var ym=question.match(/\b(199\d|20[0-3]\d)\b/g);if(ym)yFilter=ym.map(Number)}
+  var pool=yFilter.length?DAYS.filter(function(d){return yFilter.indexOf(d.y)>=0}):DAYS;
+  var scored=[],byYear={};
+  if(terms.length){
+    var aiEscRe=function(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")};
+    var regs=terms.map(function(t,i){return {re:new RegExp("(?<![а-яa-z0-9])"+aiEscRe(t),"g"),w:i<fb.length?3:1.4}});
+    pool.forEach(function(d){
+      var sc=0,hits=0;
+      for(var i=0;i<regs.length;i++){
+        regs[i].re.lastIndex=0;
+        var m=d.n.match(regs[i].re);
+        if(m&&m.length){hits++;sc+=regs[i].w+Math.min(m.length,4)*0.6}
+      }
+      if(hits>0){
+        if(hits>1)sc+=hits*1.5;
+        scored.push({d:d,sc:sc,hits:hits});
+        byYear[d.y]=(byYear[d.y]||0)+1;
+      }
+    });
+  }
+  scored.sort(function(a,b){return b.sc-a.sc||(b.d.t.length-a.d.t.length)});
+  var totalMatched=scored.length;
+  var picked=[];
+  if(scored.length){
+    // Берём лучшие по релевантности + чуть-чуть равномерного покрытия по годам
+    var used={};
+    var add=function(d){if(!used[d.d]){used[d.d]=1;picked.push(d)}};
+    scored.slice(0,55).forEach(function(x){add(x.d)});
+    if(scored.length>55){
+      var rest=scored.slice(55),step=Math.max(1,Math.floor(rest.length/25));
+      for(var i=0;i<rest.length&&picked.length<85;i+=step)add(rest[i].d);
+    }
+  }else{
+    // Открытый вопрос без жёстких слов: берём избранные дни + самые содержательные записи по всем годам
+    var favKeys=Object.keys(FAV||{}).filter(function(k){return BYDATE[k]&&(FAV[k].on||Object.keys(FAV[k].p||{}).some(function(p){return FAV[k].p[p].on}))});
+    var used2={};
+    favKeys.slice(0,25).forEach(function(k){if(!yFilter.length||yFilter.indexOf(BYDATE[k].y)>=0){used2[k]=1;picked.push(BYDATE[k])}});
+    var yrs=yFilter.length?yFilter:YEARS.map(Number);
+    var perY=Math.max(2,Math.floor(55/Math.max(1,yrs.length)));
+    yrs.forEach(function(y){
+      var yd=(RAW[y]||[]).slice().sort(function(a,b){return b.t.length-a.t.length});
+      var cnt=0;
+      for(var j=0;j<yd.length&&cnt<perY;j++){if(!used2[yd[j].d]){used2[yd[j].d]=1;picked.push(yd[j]);cnt++}}
+    });
+  }
+  picked.sort(function(a,b){return a.d<b.d?-1:1});
+  var lines=[],budget=44000,usedChars=0,included=[];
+  for(var k=0;k<picked.length;k++){
+    var d=picked[k],body=d.t.trim();
+    if(body.length>1400)body=body.slice(0,1400)+"…";
+    var block="["+d.d+"] "+body;
+    if(usedChars+block.length>budget&&lines.length>=12)break;
+    lines.push(block);usedChars+=block.length+2;included.push(d);
+  }
+  var yStat=Object.keys(byYear).sort().map(function(y){return y+": "+byYear[y]}).join(", ");
+  var stats="Всего дней в дневнике: "+DAYS.length+" ("+YEARS[0]+"-"+YEARS[YEARS.length-1]+"). "+
+    (totalMatched?"Точных совпадений по поисковым основам ("+terms.slice(0,8).join(", ")+"): "+totalMatched+" дн."+(yStat?" (по годам: "+yStat+").":"")+" Передано для анализа: "+included.length+" самых релевантных записей.":"Прямых совпадений по словам нет; передана выборка из "+included.length+" записей по годам.");
+  return {context:lines.join("\n\n"),stats:stats,totalMatched:totalMatched,included:included,terms:terms};
+}
+function aiRenderMarkdown(raw){
+  var mentioned=[],seen={};
+  function registerDate(k){
+    if(BYDATE[k]&&!seen[k]){seen[k]=1;mentioned.push({d:BYDATE[k],pos:0})}
+  }
+  // Заменяем [[YYYY-MM-DD]] и голые YYYY-MM-DD, если день есть в базе
+  var safe=esc(String(raw||"").replace(/\r\n/g,"\n"));
+  safe=safe.replace(/\[\[(\d{4}-\d{2}-\d{2})\]\]/g,function(_,k){
+    if(!BYDATE[k])return aiFormatDate(k);
+    registerDate(k);
+    return '<button type="button" class="ai-dchip" data-aid="'+k+'">'+esc(aiFormatDate(k))+'</button>';
+  });
+  safe=safe.replace(/(^|[^"=\d])(\d{4}-\d{2}-\d{2})(?!\d)/g,function(all,pre,k){
+    if(!BYDATE[k])return all;
+    registerDate(k);
+    return pre+'<button type="button" class="ai-dchip" data-aid="'+k+'">'+esc(aiFormatDate(k))+'</button>';
+  });
+  // Простое аккуратное форматирование абзацев, списков, цитат и жирного текста
+  safe=safe.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  var blocks=safe.split(/\n{2,}/),out=[];
+  blocks.forEach(function(b){
+    b=b.trim();if(!b)return;
+    var ls=b.split("\n");
+    if(ls.every(function(l){return /^[-*•]\s+/.test(l.trim())})){
+      out.push("<ul>"+ls.map(function(l){return "<li>"+l.trim().replace(/^[-*•]\s+/,"")+"</li>"}).join("")+"</ul>");
+    }else if(ls.every(function(l){return /^&gt;\s?/.test(l.trim())})){
+      out.push("<blockquote>"+ls.map(function(l){return l.trim().replace(/^&gt;\s?/,"")}).join("<br>")+"</blockquote>");
+    }else{
+      out.push("<p>"+ls.join("<br>")+"</p>");
+    }
+  });
+  return {html:out.join(""),mentioned:mentioned};
+}
+function aiErrView(R){
+  var code=R.code||"VPN",icon=IVPN,title="Похоже, вы забыли включить VPN",
+      desc="Не удалось связаться с Gemini. Включите VPN или проверьте интернет, и попробуем ещё раз.",
+      priAct="retry",priTxt="Попробовать снова";
+  if(code==="NO_KEY"){
+    icon=IKEY;title="Подключите бесплатный Gemini";
+    desc="Вставьте бесплатный ключ Google AI Studio один раз в настройках, и поиск по смыслу заработает.";
+    priAct="settings";priTxt="Открыть настройки";
+  }else if(code==="BAD_KEY"){
+    icon=IKEY;title="Ключ Gemini не подошёл";
+    desc="Похоже, ключ скопирован не полностью или отозван. Проверьте его в настройках.";
+    priAct="settings";priTxt="Открыть настройки";
+  }else if(code==="OLD_GAS"){
+    icon=IKEY;title="Нужно обновить скрипт Диска";
+    desc="На Google Диске пока стоит прежняя версия скрипта. Обновите Code.gs до версии 6 или вставьте бесплатный ключ локально в настройках.";
+    priAct="settings";priTxt="Открыть настройки";
+  }else if(code==="QUOTA"){
+    icon=IAI;title="Gemini взял короткую паузу";
+    desc="Бесплатный лимит запросов в минуту исчерпан. Подождите 30 секунд и нажмите ещё раз.";
+    priAct="retry";priTxt="Попробовать снова";
+  }
+  return '<div class="ai-err">'+
+    '<div class="ai-err-ic">'+icon+'</div>'+
+    '<h3>'+esc(title)+'</h3>'+
+    '<p>'+esc(desc)+'</p>'+
+    '<div class="ai-err-acts">'+
+      '<button type="button" class="ai-ebtn pri" data-aiact="'+priAct+'">'+esc(priTxt)+'</button>'+
+      '<button type="button" class="ai-ebtn sec" data-aiact="plain">Обычный поиск</button>'+
+    '</div></div>';
+}
+function aiResultsHtml(R){
+  var h='<div class="ai-wrap">';
+  if(R.state==="intro"){
+    h+='<div class="ai-head"><div class="ai-kicker">'+IAI+'<span>Помощник Gemini</span></div><h2 class="ai-q">Спросите у дневника</h2>'+
+      '<div class="ai-meta">Напишите любой вопрос в строке поиска выше и нажмите стрелку справа, или выберите пример:</div></div>'+
+      '<div class="ai-ex-list">'+AI_EXAMPLES.map(function(ex){
+        return '<button type="button" class="ai-ex" data-aiex="'+esc(ex)+'"><span>'+esc(ex)+'</span>'+IRIGHT+'</button>';
+      }).join("")+'</div>'+
+      '<div class="ai-foot"><button type="button" class="ai-btn" data-aiact="settings">Настройки Gemini</button></div>';
+    return h+'</div>';
+  }
+  h+='<div class="ai-head"><div class="ai-kicker">'+IAI+'<span>Помощник Gemini</span></div><h2 class="ai-q">'+esc(R.q||"")+'</h2>';
+  if(R.meta)h+='<div class="ai-meta">'+esc(R.meta)+'</div>';
+  h+='</div>';
+  if(R.state==="loading"){
+    h+='<div class="ai-load"><div class="ai-dots"><span></span><span></span><span></span></div><div class="ai-stage">'+esc(R.stage||"Ищу подходящие записи…")+'</div></div>';
+  }else if(R.state==="error"){
+    h+=aiErrView(R);
+  }else if(R.state==="ok"){
+    h+='<div class="ai-ans">'+R.html+'</div>';
+    if(R.res&&R.res.length){
+      h+='<div class="ai-refs"><div class="ai-refs-t">Упомянутые записи ('+R.res.length+')</div>';
+      R.res.forEach(function(r,i){
+        var dt=aiFormatDate(r.d.d),sn=r.d.t.replace(/\s+/g," ").trim();
+        if(sn.length>150)sn=sn.slice(0,150)+"…";
+        h+='<button type="button" class="res" data-i="'+i+'" data-k="'+r.d.d+'"><div class="dt">'+esc(dt)+'</div><div class="snip">'+esc(sn)+'</div></button>';
+      });
+      h+='</div>';
+    }
+    h+='<div class="ai-foot"><button type="button" class="ai-btn pri" data-aiact="askmore">Спросить ещё</button><button type="button" class="ai-btn" data-aiact="plain">Обычный поиск</button></div>';
+  }
+  return h+'</div>';
+}
+function openAiIntro(){
+  S.results={ai:true,state:"intro",q:"",res:[],stems:[],f:{}};
+  showResults();
+}
+function aiSetBusy(on){var b=$("aiBtn");if(b)b.classList.toggle("busy",!!on)}
+function askGemini(question){
+  var q=String(question||"").trim();if(!q)return;
+  var seq=++AI_SEQ;
+  $("q").value=q;syncQx();
+  aiSetBusy(true);
+  S.results={ai:true,state:"loading",q:q,stage:"Понимаю вопрос и подбираю темы…",res:[],stems:[],f:{}};
+  showResults();
+  function updateView(patch){
+    if(seq!==AI_SEQ)return;
+    Object.assign(S.results,patch);
+    if(!G.mob&&searchOpen())refreshSearchLeaf(false);else showResults();
+  }
+  // Шаг 1: планирование поисковых основ
+  aiTransport("plan",q,"","",YEARS).then(function(pRes){
+    if(seq!==AI_SEQ)return;
+    if(!pRes||!pRes.ok){
+      aiSetBusy(false);
+      updateView({state:"error",code:(pRes&&pRes.code)||"VPN",err:(pRes&&pRes.error)||""});
+      return;
+    }
+    var plan=null;
+    try{
+      var cleaned=pRes.text.replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
+      plan=JSON.parse(cleaned);
+    }catch(x){plan=null}
+    var sel=aiSelectContext(q,plan);
+    var stageTxt=sel.totalMatched?("Найдено "+sel.totalMatched+" "+daysWord(sel.totalMatched)+". Читаю и готовлю ответ…"):"Читаю подходящие записи и готовлю ответ…";
+    updateView({stage:stageTxt});
+    // Шаг 2: анализ отобранных записей и живой ответ со ссылками на даты
+    return aiTransport("answer",q,sel.context,sel.stats,YEARS).then(function(aRes){
+      if(seq!==AI_SEQ)return;
+      aiSetBusy(false);
+      if(!aRes||!aRes.ok){
+        updateView({state:"error",code:(aRes&&aRes.code)||"VPN",err:(aRes&&aRes.error)||""});
+        return;
+      }
+      var rendered=aiRenderMarkdown(aRes.text);
+      var metaParts=[];
+      if(sel.totalMatched)metaParts.push("Проверено "+sel.totalMatched+" "+daysWord(sel.totalMatched));
+      else metaParts.push("Просмотрена выборка из "+sel.included.length+" "+daysWord(sel.included.length));
+      if(aRes.model)metaParts.push(aRes.model);
+      if(aRes.via==="gas")metaParts.push("через Диск без VPN");
+      updateView({state:"ok",html:rendered.html,res:rendered.mentioned,meta:metaParts.join(" · ")});
+    });
+  }).catch(function(e){
+    if(seq!==AI_SEQ)return;
+    aiSetBusy(false);
+    updateView({state:"error",code:"VPN",err:String(e&&e.message||e)});
+  });
+}
+document.addEventListener("click",function(e){
+  var dc=e.target.closest&&e.target.closest(".ai-dchip");
+  if(dc&&S.results&&S.results.ai){
+    var k=dc.getAttribute("data-aid");
+    if(!k||!BYDATE[k]||FLYING)return;
+    S.words=[];FEED=feedMake(S.results);
+    if(!G.mob&&searchOpen()){FEEDGO=true;flyOpen(k,[]);return}
+    FEEDGO=true;openDay(k,[]);return;
+  }
+  var ex=e.target.closest&&e.target.closest(".ai-ex");
+  if(ex){var q=ex.getAttribute("data-aiex");if(q)askGemini(q);return}
+  var act=e.target.closest&&e.target.closest("[data-aiact]");
+  if(act){
+    var kind=act.getAttribute("data-aiact");
+    if(kind==="retry"&&S.results&&S.results.q){askGemini(S.results.q)}
+    else if(kind==="settings"){openSettings();setTimeout(function(){var el=$("aisec");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},120)}
+    else if(kind==="plain"){runSearch()}
+    else if(kind==="askmore"){$("q").value="";syncQx();$("q").focus()}
+  }
+});
 
 /* ---------- продолжение дневника голосом ---------- */
 var WDAYS=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
@@ -3419,7 +3969,7 @@ function saveEntry(){
 /* настройки: выбор модели голоса и скачивание */
 function modelMark(key){return (window.__MODEL_OK||[]).indexOf(key)>=0}
 /* ---------- мастер «Подключить мой Google Диск» ---------- */
-var GSCODE="// \u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044f \u0447\u0438\u0442\u0430\u043b\u043a\u0438 \u00ab\u0414\u043d\u0435\u0432\u043d\u0438\u043a\u0438\u00bb \u0441 Google \u0414\u0438\u0441\u043a\u043e\u043c \u0438 \u0432\u044b\u0434\u0430\u0447\u0430 \u0434\u0430\u043d\u043d\u044b\u0445 \u0434\u043b\u044f \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0430.\n// \u0424\u0430\u0439\u043b\u044b \u043b\u0435\u0436\u0430\u0442 \u0432 \u043a\u043e\u0440\u043d\u0435 Google \u0414\u0438\u0441\u043a\u0430 \u0442\u043e\u0433\u043e \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430, \u043f\u043e\u0434 \u043a\u043e\u0442\u043e\u0440\u044b\u043c \u0441\u043a\u0440\u0438\u043f\u0442 \u0440\u0430\u0437\u0432\u0451\u0440\u043d\u0443\u0442. \u0414\u043e\u0441\u0442\u0443\u043f \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e \u0441\u0435\u043a\u0440\u0435\u0442\u043d\u043e\u043c\u0443 \u043a\u043b\u044e\u0447\u0443.\nvar NAMES = { sync: \"dnevniki-sync.json\", base: \"dnevniki-base.json\" };\nvar PHOTO_FOLDER = \"\u0424\u043e\u0442\u043e\";   // \u043f\u0430\u043f\u043a\u0430 \u0441 \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u044f\u043c\u0438 \u043d\u0430 Google \u0414\u0438\u0441\u043a\u0435: \u0424\u043e\u0442\u043e/2004/\u0438\u043c\u044f.jpg\nvar KEY_CONST = \"\";          // \u043a\u043b\u044e\u0447 \u0432\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u043c\u0430\u0441\u0442\u0435\u0440\u043e\u043c \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0432 \u0447\u0438\u0442\u0430\u043b\u043a\u0435; \u0435\u0441\u043b\u0438 \u043f\u0443\u0441\u0442\u043e, \u0431\u0435\u0440\u0451\u0442\u0441\u044f \u043a\u043b\u044e\u0447 \u0438\u0437 setup()\nvar VERSION = 5;\n// \u0412\u0445\u043e\u0434 \u0447\u0435\u0440\u0435\u0437 Google: \u043f\u0443\u0441\u043a\u0430\u044e\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u044d\u0442\u0438 \u0430\u0434\u0440\u0435\u0441\u0430. \u041f\u0435\u0440\u0432\u044b\u0439 \u0430\u0434\u0440\u0435\u0441 \u0432\u043b\u0430\u0434\u0435\u043b\u0435\u0446 (\u0435\u0433\u043e \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u043b\u0435\u0436\u0438\u0442 \u0432 \u043e\u0431\u0449\u0435\u043c \u0444\u0430\u0439\u043b\u0435), \u0443 \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0445 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u043b\u0438\u0447\u043d\u043e\u0435.\nvar CLIENT_ID = \"83733902884-rgd60rvpbbora1cb5k1rm2da5n5t2n5l.apps.googleusercontent.com\";\nvar USERS = [\"petestyler@gmail.com\", \"dedalex53@gmail.com\"];\nvar SESSION_DAYS = 365;\n\nfunction sign_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(s, key_())).replace(/=+$/, \"\"); }\n\n// \u0417\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0435 \u043e\u0434\u0438\u043d \u0440\u0430\u0437 \u0432\u0440\u0443\u0447\u043d\u0443\u044e \u043f\u043e\u0441\u043b\u0435 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f: Google \u0441\u043f\u0440\u043e\u0441\u0438\u0442 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043d\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443 \u0432\u0445\u043e\u0434\u0430\nfunction authorize() {\n  UrlFetchApp.fetch(\"https://oauth2.googleapis.com/tokeninfo?id_token=x\", { muteHttpExceptions: true });\n  DriveApp.getRootFolder();\n  Logger.log(\"\u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f \u0432\u044b\u0434\u0430\u043d\u044b\");\n}\n\n// \u041a\u0442\u043e \u043f\u0440\u0438\u0448\u0451\u043b: \"\" (\u043d\u0438\u043a\u0442\u043e), \"link\" (\u043f\u043e \u043a\u043b\u044e\u0447\u0443 \u0438\u0437 \u0441\u0441\u044b\u043b\u043a\u0438) \u0438\u043b\u0438 \u0430\u0434\u0440\u0435\u0441 \u043f\u043e\u0447\u0442\u044b \u0438\u0437 \u043f\u0440\u043e\u043f\u0443\u0441\u043a\u0430 \"g:...\"\nfunction who_(k) {\n  if (!k) return \"\";\n  if (k === key_()) return \"link\";\n  var m = /^g:([^|]+)\\|(\\d+)\\|([A-Za-z0-9_\\-]+)$/.exec(k);\n  if (!m || USERS.indexOf(m[1]) < 0 || +m[2] < Date.now() || sign_(m[1] + \"|\" + m[2]) !== m[3]) return \"\";\n  return m[1];\n}\n\n// \u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435 \u043e\u0442 Google \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442\u0441\u044f \u0443 \u0441\u0430\u043c\u043e\u0433\u043e Google: \u043a\u043e\u043c\u0443 \u0432\u044b\u0434\u0430\u043d\u043e, \u0447\u044c\u044f \u043f\u043e\u0447\u0442\u0430, \u043d\u0435 \u0438\u0441\u0442\u0435\u043a\u043b\u043e \u043b\u0438\nfunction login_(idToken) {\n  var r = UrlFetchApp.fetch(\"https://oauth2.googleapis.com/tokeninfo?id_token=\" + encodeURIComponent(String(idToken || \"\")), { muteHttpExceptions: true });\n  if (r.getResponseCode() !== 200) return { ok: false, error: \"Google \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u043b \u0432\u0445\u043e\u0434\" };\n  var t = JSON.parse(r.getContentText()), email = String(t.email || \"\").toLowerCase();\n  if (t.aud !== CLIENT_ID || String(t.email_verified) !== \"true\" || +t.exp * 1000 < Date.now() ||\n      (t.iss !== \"https://accounts.google.com\" && t.iss !== \"accounts.google.com\")) return { ok: false, error: \"Google \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u043b \u0432\u0445\u043e\u0434\" };\n  if (USERS.indexOf(email) < 0) return { ok: false, error: \"\u0423 \u044d\u0442\u043e\u0439 \u043f\u043e\u0447\u0442\u044b \u043d\u0435\u0442 \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043a \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u0443\" };\n  var p = email + \"|\" + (Date.now() + SESSION_DAYS * 864e5);\n  return { ok: true, s: \"g:\" + p + \"|\" + sign_(p), email: email, nonce: t.nonce || \"\" };\n}\n\nfunction personal_(who) { return who !== \"link\" && who !== USERS[0] ? userFile_(who) : \"\"; }\n\nfunction userFile_(who) { return \"dnevniki-user-\" + who + \".json\"; }\n\n// \u041f\u0440\u0430\u0432\u043a\u0438 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u043e\u0432 \u043e\u0431\u0449\u0438\u0435 \u0434\u043b\u044f \u0432\u0441\u0435\u0445 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u043e\u0432 (\u043b\u0435\u0436\u0430\u0442 \u0432 dnevniki-sync.json).\n// \u041d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 (\u0434\u0435\u043d\u044c \u0441 n:1, \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u043d\u0435\u0442 \u0432 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u0430\u0445) \u043b\u0438\u0447\u043d\u044b\u0435: \u0443 \u043a\u0430\u0436\u0434\u043e\u0433\u043e \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 \u0432 \u0435\u0433\u043e \u0444\u0430\u0439\u043b\u0435 dnevniki-user-<\u043f\u043e\u0447\u0442\u0430>.json, \u043f\u043e\u043b\u0435 nd.\n// \u0412\u0445\u043e\u0434 \u043f\u043e \u043a\u043b\u044e\u0447\u0443 \u0438\u0437 \u0441\u0441\u044b\u043b\u043a\u0438 \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044f \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0435\u043c (\u043f\u0435\u0440\u0432\u044b\u0439 \u0430\u0434\u0440\u0435\u0441).\nfunction owner_(who) { return who === \"link\" ? USERS[0] : who; }\nvar NAMES_HIST = \"dnevniki-history.json\";   // \u043f\u0440\u0435\u0436\u043d\u0438\u0435 \u0442\u0435\u043a\u0441\u0442\u044b \u0434\u043d\u044f, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u043b\u0430 \u0431\u043e\u043b\u0435\u0435 \u043f\u043e\u0437\u0434\u043d\u044f\u044f \u043f\u0440\u0430\u0432\u043a\u0430: \u043d\u0438\u0447\u044c\u044f \u043f\u0440\u0430\u0432\u043a\u0430 \u043d\u0435 \u0442\u0435\u0440\u044f\u0435\u0442\u0441\u044f\n\nfunction newer_(a, b) { return !b || (a && (a.mt || 0) > (b.mt || 0)); }\n\n// \u0447\u0442\u0435\u043d\u0438\u0435 \u0431\u0435\u0437 \u0434\u043e\u0433\u0430\u0434\u043e\u043a: \u0435\u0441\u043b\u0438 \u0444\u0430\u0439\u043b \u0435\u0441\u0442\u044c, \u043d\u043e \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u0442\u044c \u0435\u0433\u043e \u043d\u0435 \u0432\u044b\u0448\u043b\u043e, \u0431\u0440\u043e\u0441\u0430\u0435\u043c \u043e\u0448\u0438\u0431\u043a\u0443 \u0438 \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u043c\nfunction jsonStrict_(f) {\n  if (!f) return null;\n  var t = f.getBlob().getDataAsString();\n  return t ? JSON.parse(t) : null;\n}\n\nvar HIST_MAX = 2500000;   // \u043f\u0440\u0435\u0434\u0435\u043b \u0438\u0441\u0442\u043e\u0440\u0438\u0438 \u0432 \u0431\u0430\u0439\u0442\u0430\u0445: \u0441\u0442\u0430\u0440\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0443\u0445\u043e\u0434\u044f\u0442 \u043f\u0435\u0440\u0432\u044b\u043c\u0438\nfunction history_(items) {\n  if (!items.length) return;\n  try {\n    var f = file_(NAMES_HIST), o = jsonStrict_(f) || { h: [] }, seen = {};\n    o.h = o.h || [];\n    o.h.forEach(function (x) { seen[x.d + \"\\u0001\" + x.t] = 1; });\n    items.forEach(function (x) { var id = x.d + \"\\u0001\" + x.t; if (!seen[id]) { seen[id] = 1; o.h.push(x); } });   // \u043e\u0434\u0438\u043d \u0438 \u0442\u043e\u0442 \u0436\u0435 \u0442\u0435\u043a\u0441\u0442 \u0434\u043d\u044f \u0434\u0432\u0430\u0436\u0434\u044b \u043d\u0435 \u043f\u0438\u0448\u0435\u0442\u0441\u044f\n    var js = JSON.stringify(o);\n    while (js.length > HIST_MAX && o.h.length > 1) { o.h.splice(0, Math.max(1, Math.ceil(o.h.length / 20))); js = JSON.stringify(o); }\n    if (f) f.setContent(js); else DriveApp.createFile(NAMES_HIST, js, \"text/plain\");\n  } catch (x) {\n    // \u043e\u0441\u043d\u043e\u0432\u043d\u0430\u044f \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430: \u0442\u0435\u043a\u0441\u0442\u044b \u043a\u043b\u0430\u0434\u0443\u0442\u0441\u044f \u0432 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0444\u0430\u0439\u043b, \u043f\u0440\u0430\u0432\u043a\u0430 \u0432\u0441\u0451 \u0440\u0430\u0432\u043d\u043e \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f\n    DriveApp.createFile(\"dnevniki-history-\" + Date.now() + \".json\", JSON.stringify({ h: items }), \"text/plain\");\n  }\n}\n\n// \u0447\u0442\u0435\u043d\u0438\u0435: \u043e\u0431\u0449\u0438\u0435 \u043f\u0440\u0430\u0432\u043a\u0438 \u0431\u0435\u0437 \u0447\u0443\u0436\u0438\u0445 \u043d\u043e\u0432\u044b\u0445 \u0437\u0430\u043f\u0438\u0441\u0435\u0439, \u043f\u043b\u044e\u0441 \u0441\u0432\u043e\u0438 \u043d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0438 \u0441\u0432\u043e\u0451 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435\nfunction syncOut_(who, s) {\n  var me = owner_(who), u = json_(file_(userFile_(me))) || {}, days = {}, k;\n  for (k in (s.days || {})) if (!s.days[k].n || me === USERS[0]) days[k] = s.days[k];   // \u0437\u0430\u043f\u0438\u0441\u0438 \u0434\u043e \u043f\u0435\u0440\u0435\u0435\u0437\u0434\u0430 \u0432\u0438\u0434\u0438\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0432\u043b\u0430\u0434\u0435\u043b\u0435\u0446\n  for (k in (u.nd || {})) if (newer_(u.nd[k], days[k])) days[k] = u.nd[k];   // \u0441\u0432\u043e\u044f \u043d\u043e\u0432\u0430\u044f \u0437\u0430\u043f\u0438\u0441\u044c, \u0435\u0441\u043b\u0438 \u043e\u0431\u0449\u0430\u044f \u043f\u0440\u0430\u0432\u043a\u0430 \u044d\u0442\u043e\u0433\u043e \u0434\u043d\u044f \u043d\u0435 \u043f\u043e\u0437\u0436\u0435\n  s.days = days;\n  if (personal_(who)) s.fav = u.fav || {};\n  delete s.lost;\n  return s;\n}\n\n// \u0437\u0430\u043f\u0438\u0441\u044c: \u043d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0432 \u043b\u0438\u0447\u043d\u044b\u0439 \u0444\u0430\u0439\u043b, \u043f\u0440\u0430\u0432\u043a\u0438 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u043e\u0432 \u0432 \u043e\u0431\u0449\u0438\u0439; \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0442\u044b\u0439 \u0442\u0435\u043a\u0441\u0442 \u0443\u0445\u043e\u0434\u0438\u0442 \u0432 \u0438\u0441\u0442\u043e\u0440\u0438\u044e\nfunction syncIn_(who, s, old) {\n  var me = owner_(who), uf = file_(userFile_(me)), u = jsonStrict_(uf) || {}, nd = u.nd || {}, shared = {}, hist = [], now = Date.now(), k;\n  var od = (old && old.days) || {};\n  for (k in (s.days || {})) {\n    var d = s.days[k];\n    if (!d || typeof d.t !== \"string\") continue;\n    if (d.n) { if (newer_(d, nd[k])) nd[k] = { t: d.t, w: d.w, mt: d.mt || 0, n: 1 }; continue; }\n    var o = od[k];\n    if (nd[k] && !newer_(nd[k], d)) delete nd[k];   // \u043d\u043e\u0432\u0430\u044f \u0437\u0430\u043f\u0438\u0441\u044c \u0441\u0442\u0430\u043b\u0430 \u043f\u0440\u0430\u0432\u043a\u043e\u0439 \u0434\u043d\u044f \u0438\u0437 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u043e\u0432\n    if (o && !o.n && !newer_(d, o)) {   // \u043d\u0430 \u0414\u0438\u0441\u043a\u0435 \u0443\u0436\u0435 \u0431\u043e\u043b\u0435\u0435 \u043f\u043e\u0437\u0434\u043d\u0438\u0439 \u0442\u0435\u043a\u0441\u0442; \u043f\u0440\u0438\u0441\u043b\u0430\u043d\u043d\u044b\u0439, \u0435\u0441\u043b\u0438 \u043e\u043d \u0434\u0440\u0443\u0433\u043e\u0439, \u0443\u0445\u043e\u0434\u0438\u0442 \u0432 \u0438\u0441\u0442\u043e\u0440\u0438\u044e\n      if (o.t !== d.t) hist.push({ d: k, t: d.t, mt: d.mt || 0, by: me, at: now });\n      shared[k] = o; continue;\n    }\n    // \u043f\u0440\u0435\u0436\u043d\u0438\u0439 \u0442\u0435\u043a\u0441\u0442 \u0432 \u0438\u0441\u0442\u043e\u0440\u0438\u044e; \u0441\u0432\u043e\u044e \u0436\u0435 \u043f\u0440\u0430\u0432\u043a\u0443, \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0442\u0443\u044e \u0432 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u0445 \u043f\u043e\u043b\u0443\u0447\u0430\u0441\u0430, \u043d\u0435 \u043a\u043e\u043f\u0438\u043c\n    if (o && !o.n && o.t !== d.t && !(o.by === me && (d.mt || 0) - (o.mt || 0) < 18e5)) hist.push({ d: k, t: o.t, mt: o.mt || 0, by: o.by || \"\", at: now });\n    shared[k] = { t: d.t, mt: d.mt || 0, by: o && o.t === d.t ? (o.by || me) : me };\n  }\n  for (k in od) if (!od[k].n && !shared[k]) shared[k] = od[k];   // \u0434\u0435\u043d\u044c, \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u043d\u0435\u0442 \u0443 \u044d\u0442\u043e\u0433\u043e \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430, \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f\n  // \u043f\u0435\u0440\u0435\u0435\u0437\u0434: \u043d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438, \u043b\u0435\u0436\u0430\u0432\u0448\u0438\u0435 \u0432 \u043e\u0431\u0449\u0435\u043c \u0444\u0430\u0439\u043b\u0435 \u0434\u043e \u0432\u0435\u0440\u0441\u0438\u0438 5, \u0431\u044b\u043b\u0438 \u0437\u0430\u043f\u0438\u0441\u044f\u043c\u0438 \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430 \u0438 \u0443\u0445\u043e\u0434\u044f\u0442 \u0432 \u0435\u0433\u043e \u043b\u0438\u0447\u043d\u044b\u0439 \u0444\u0430\u0439\u043b\n  var mig = {}, nm = 0;\n  for (k in od) if (od[k] && od[k].n && typeof od[k].t === \"string\") { mig[k] = { t: od[k].t, w: od[k].w, mt: od[k].mt || 0, n: 1 }; nm++; }\n  if (nm && me !== USERS[0]) {\n    var of = file_(userFile_(USERS[0])), ou = jsonStrict_(of) || {}, ond = ou.nd || {};\n    for (k in mig) if (newer_(mig[k], ond[k])) ond[k] = mig[k];\n    ou.nd = ond; var oj = JSON.stringify(ou);\n    if (of) of.setContent(oj); else DriveApp.createFile(userFile_(USERS[0]), oj, \"text/plain\");\n  } else if (nm) { for (k in mig) if (newer_(mig[k], nd[k])) nd[k] = mig[k]; }\n  (s.lost || []).forEach(function (x) { if (x && typeof x.t === \"string\") hist.push({ d: String(x.d), t: x.t, mt: x.mt || 0, by: me, at: now, lost: 1 }); });\n  history_(hist);\n  u.nd = nd;\n  if (personal_(who)) u.fav = s.fav || {};\n  var uj = JSON.stringify(u);\n  if (uf) uf.setContent(uj); else DriveApp.createFile(userFile_(me), uj, \"text/plain\");\n  s.days = shared;\n  delete s.lost;\n  if (personal_(who)) s.fav = (old && old.fav) || {};\n  return s;\n}\n\n// \u041f\u0430\u0440\u043e\u043b\u044c \u043d\u0430 \u0434\u043d\u0435\u0432\u043d\u0438\u043a \u043f\u0440\u0438\u0432\u044f\u0437\u0430\u043d \u043a \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0443: \u0432 \u043b\u0438\u0447\u043d\u043e\u043c \u0444\u0430\u0439\u043b\u0435 \u043b\u0435\u0436\u0430\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u043e\u043b\u044c, \u043e\u0442\u043f\u0435\u0447\u0430\u0442\u043e\u043a PBKDF2 \u0438 \u0447\u0438\u0441\u043b\u043e \u043f\u043e\u0432\u0442\u043e\u0440\u043e\u0432.\n// lock: \u043e\u0431\u044a\u0435\u043a\u0442, \u043f\u0430\u0440\u043e\u043b\u044c \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d; false, \u043f\u0430\u0440\u043e\u043b\u044c \u0443\u0431\u0440\u0430\u043d; \u043f\u043e\u043b\u044f \u043d\u0435\u0442, \u043f\u0430\u0440\u043e\u043b\u044c \u0432 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0435 \u0435\u0449\u0451 \u043d\u0435 \u0437\u0430\u0434\u0430\u0432\u0430\u043b\u0441\u044f\nfunction lockOut_(o) { return { ok: true, lock: (o && o.lock) || null, off: !!(o && o.lock === false) }; }\n\nfunction setLock_(who, b) {\n  if (who === \"link\") return { ok: false, error: \"\u041f\u0430\u0440\u043e\u043b\u044c \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e\u0441\u043b\u0435 \u0432\u0445\u043e\u0434\u0430 \u0447\u0435\u0440\u0435\u0437 Google\" };\n  var r = b.lock, rec = false, b64 = /^[A-Za-z0-9+\\/=]{8,64}$/;\n  if (r !== null) {\n    if (!r || typeof r.s !== \"string\" || typeof r.h !== \"string\" || !b64.test(r.s) || !b64.test(r.h) ||\n        typeof r.n !== \"number\" || r.n % 1 !== 0 || r.n < 200000 || r.n > 2000000) return { ok: false, error: \"\u043f\u0430\u0440\u043e\u043b\u044c\" };\n    rec = { s: r.s, h: r.h, n: r.n };\n  }\n  var lock = LockService.getScriptLock();\n  lock.waitLock(20000);\n  try {\n    var n = userFile_(who), f = file_(n), o = json_(f) || {};\n    // init: \u043f\u0435\u0440\u0435\u043d\u043e\u0441 \u043f\u0440\u0435\u0436\u043d\u0435\u0433\u043e \u043f\u0430\u0440\u043e\u043b\u044f \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430, \u043d\u0435 \u043f\u0435\u0440\u0435\u0431\u0438\u0432\u0430\u0435\u0442 \u0442\u043e, \u0447\u0442\u043e \u0432 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0435 \u0443\u0436\u0435 \u0437\u0430\u0434\u0430\u043d\u043e \u0438\u043b\u0438 \u0443\u0431\u0440\u0430\u043d\u043e\n    if (b.init && o.lock !== undefined) return lockOut_(o);\n    o.lock = rec;\n    if (f) f.setContent(JSON.stringify(o)); else DriveApp.createFile(n, JSON.stringify(o), \"text/plain\");\n    return lockOut_(o);\n  } finally { lock.releaseLock(); }\n}\n\nfunction json_(f) { if (!f) return null; try { return JSON.parse(f.getBlob().getDataAsString()); } catch (x) { return null; } }\n\nfunction key_() { return KEY_CONST || PropertiesService.getScriptProperties().getProperty(\"KEY\"); }\n\n// \u0417\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0435 \u043e\u0434\u0438\u043d \u0440\u0430\u0437 \u0432\u0440\u0443\u0447\u043d\u0443\u044e: \u0441\u043e\u0437\u0434\u0430\u0451\u0442 \u043a\u043b\u044e\u0447. \u0415\u0433\u043e \u043f\u043e\u043a\u0430\u0436\u0435\u0442 \u0436\u0443\u0440\u043d\u0430\u043b \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f.\nfunction setup() {\n  if (!key_()) PropertiesService.getScriptProperties().setProperty(\"KEY\", Utilities.getUuid().replace(/-/g, \"\"));\n  Logger.log(\"\u041a\u041b\u042e\u0427: \" + key_());\n}\n\nfunction name_(f) {\n  if (!f || f === \"sync\") return NAMES.sync;\n  if (f === \"base\") return NAMES.base;\n  var m = /^thumbs-(\\d{4})$/.exec(f);\n  if (m) return \"dnevniki-thumbs-\" + m[1] + \".json\";\n  if (f === \"photos\") return \"dnevniki-photos.json\";   // \u0441\u043f\u0438\u0441\u043e\u043a \u0444\u043e\u0442\u043e, \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0447\u0438\u0442\u0430\u0442\u0435\u043b\u0435\u043c: {ph:{\u0438\u043c\u044f:{p:\"2004/\u0438\u043c\u044f.jpg\",mt:...}}}\n  return null;\n}\n\nfunction file_(n) { var it = DriveApp.getFilesByName(n); return it.hasNext() ? it.next() : null; }\n\nfunction out_(o) {\n  return ContentService.createTextOutput(typeof o === \"string\" ? o : JSON.stringify(o)).setMimeType(ContentService.MimeType.TEXT);\n}\n\nfunction photo_(p) {\n  // p = \"2004/\u0438\u043c\u044f.jpg\"\n  var parts = String(p).split(\"/\");\n  if (parts.length !== 2 || /\\.\\./.test(p)) return \"\";\n  var roots = DriveApp.getFoldersByName(PHOTO_FOLDER);\n  while (roots.hasNext()) {\n    var r = roots.next(), ys = r.getFoldersByName(parts[0]);\n    if (!ys.hasNext()) continue;\n    var fs = ys.next().getFilesByName(parts[1]);\n    if (fs.hasNext()) {\n      var b = fs.next().getBlob();\n      return \"data:\" + b.getContentType() + \";base64,\" + Utilities.base64Encode(b.getBytes());\n    }\n  }\n  return \"\";\n}\n\nfunction doGet(e) {\n  var who = who_(e.parameter.k);\n  if (!who) return out_(\"\");\n  var a = e.parameter.a || \"get\";\n  if (a === \"ping\") return out_(\"dnevniki-ok-\" + VERSION);\n  if (a === \"photo\") return out_(photo_(e.parameter.p));\n  if (a === \"lock\") return out_(who === \"link\" ? { ok: false } : lockOut_(json_(file_(userFile_(who)))));\n  var n = name_(e.parameter.f), f = n && file_(n);\n  if (a === \"ver\") return out_(f ? String(f.getLastUpdated().getTime()) : \"\");\n  var txt = f ? f.getBlob().getDataAsString() : \"\";\n  if (n === NAMES.sync && txt) {\n    var s = json_(f);   // \u0437\u0430\u0448\u0438\u0444\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u043f\u0430\u0440\u043e\u043b\u0435\u043c \u0444\u0430\u0439\u043b \u043d\u0435 \u0440\u0430\u0437\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044f \u0438 \u043e\u0442\u0434\u0430\u0451\u0442\u0441\u044f \u043a\u0430\u043a \u0435\u0441\u0442\u044c\n    if (s) txt = JSON.stringify(syncOut_(who, s));\n  }\n  return out_(txt);\n}\n\nfunction doPost(e) {\n  var b;\n  try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: \"json\" }); }\n  if (b.a === \"login\") return out_(login_(b.t));\n  var who = who_(b.k);\n  if (!who) return out_({ ok: false, error: \"\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043a\u043b\u044e\u0447\" });\n  if (b.a === \"putphoto\") return putPhoto_(b);\n  if (b.a === \"setlock\") return out_(setLock_(who, b));\n  var n = name_(b.f);\n  if (!n) return out_({ ok: false, error: \"\u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430\" });\n  var lock = LockService.getScriptLock();\n  lock.waitLock(20000);\n  try {\n    var f = file_(n), data = b.data;\n    if (n === NAMES.sync) {\n      // \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u0438 \u043d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0443\u0445\u043e\u0434\u044f\u0442 \u0432 \u043b\u0438\u0447\u043d\u044b\u0439 \u0444\u0430\u0439\u043b (\u043f\u0430\u0440\u043e\u043b\u044c \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 \u0432 \u043d\u0451\u043c \u043d\u0435 \u0442\u0440\u043e\u0433\u0430\u0435\u0442\u0441\u044f), \u043f\u0440\u0430\u0432\u043a\u0438 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u043e\u0432 \u043e\u0431\u0449\u0438\u0435\n      var s = null; try { s = JSON.parse(data); } catch (x) {}\n      if (s && s.days) data = JSON.stringify(syncIn_(who, s, json_(f)));\n    }\n    if (f) f.setContent(data); else DriveApp.createFile(n, data, \"text/plain\");\n  } finally { lock.releaseLock(); }\n  return out_({ ok: true });\n}\n\n// \u0424\u043e\u0442\u043e, \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u043d\u043e\u0435 \u0432 \u0447\u0438\u0442\u0430\u043b\u043a\u0435: \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f \u0432 \u0424\u043e\u0442\u043e/\u0413\u041e\u0414/\u0438\u043c\u044f.jpg \u0438 \u043f\u043e\u043f\u0430\u0434\u0430\u0435\u0442 \u0432 \u0441\u043f\u0438\u0441\u043e\u043a dnevniki-photos.json\nfunction putPhoto_(b) {\n  var m = /^(\\d{4})\\/([0-9A-Za-z_\\-]+\\.jpg)$/.exec(String(b.p || \"\"));\n  if (!m || String(b.data || \"\").indexOf(\"data:\") !== 0) return out_({ ok: false, error: \"\u0444\u043e\u0442\u043e\" });\n  var lock = LockService.getScriptLock();\n  lock.waitLock(30000);\n  try {\n    var roots = DriveApp.getFoldersByName(PHOTO_FOLDER);\n    var root = roots.hasNext() ? roots.next() : DriveApp.createFolder(PHOTO_FOLDER);\n    var ys = root.getFoldersByName(m[1]);\n    var yd = ys.hasNext() ? ys.next() : root.createFolder(m[1]);\n    var old = yd.getFilesByName(m[2]);\n    if (!old.hasNext()) {\n      var bytes = Utilities.base64Decode(String(b.data).split(\",\")[1]);\n      yd.createFile(Utilities.newBlob(bytes, \"image/jpeg\", m[2]));\n    }\n    var f = file_(NAMES_PHOTOS), idx = { ph: {} };\n    if (f) { try { idx = JSON.parse(f.getBlob().getDataAsString()); } catch (x) {} }\n    idx.ph = idx.ph || {};\n    idx.ph[m[2]] = { p: b.p, mt: Date.now() };\n    var js = JSON.stringify(idx);\n    if (f) f.setContent(js); else DriveApp.createFile(NAMES_PHOTOS, js, \"text/plain\");\n  } finally { lock.releaseLock(); }\n  return out_({ ok: true });\n}\nvar NAMES_PHOTOS = \"dnevniki-photos.json\";\n";
+var GSCODE="// \u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044f \u0447\u0438\u0442\u0430\u043b\u043a\u0438 \u00ab\u0414\u043d\u0435\u0432\u043d\u0438\u043a\u0438\u00bb \u0441 Google \u0414\u0438\u0441\u043a\u043e\u043c \u0438 \u0432\u044b\u0434\u0430\u0447\u0430 \u0434\u0430\u043d\u043d\u044b\u0445 \u0434\u043b\u044f \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0430.\n// \u0424\u0430\u0439\u043b\u044b \u043b\u0435\u0436\u0430\u0442 \u0432 \u043a\u043e\u0440\u043d\u0435 Google \u0414\u0438\u0441\u043a\u0430 \u0442\u043e\u0433\u043e \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430, \u043f\u043e\u0434 \u043a\u043e\u0442\u043e\u0440\u044b\u043c \u0441\u043a\u0440\u0438\u043f\u0442 \u0440\u0430\u0437\u0432\u0451\u0440\u043d\u0443\u0442. \u0414\u043e\u0441\u0442\u0443\u043f \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e \u0441\u0435\u043a\u0440\u0435\u0442\u043d\u043e\u043c\u0443 \u043a\u043b\u044e\u0447\u0443.\nvar NAMES = { sync: \"dnevniki-sync.json\", base: \"dnevniki-base.json\" };\nvar PHOTO_FOLDER = \"\u0424\u043e\u0442\u043e\";   // \u043f\u0430\u043f\u043a\u0430 \u0441 \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u044f\u043c\u0438 \u043d\u0430 Google \u0414\u0438\u0441\u043a\u0435: \u0424\u043e\u0442\u043e/2004/\u0438\u043c\u044f.jpg\nvar KEY_CONST = \"\";          // \u043a\u043b\u044e\u0447 \u0432\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u043c\u0430\u0441\u0442\u0435\u0440\u043e\u043c \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0432 \u0447\u0438\u0442\u0430\u043b\u043a\u0435; \u0435\u0441\u043b\u0438 \u043f\u0443\u0441\u0442\u043e, \u0431\u0435\u0440\u0451\u0442\u0441\u044f \u043a\u043b\u044e\u0447 \u0438\u0437 setup()\nvar VERSION = 6;\n// \u0412\u0445\u043e\u0434 \u0447\u0435\u0440\u0435\u0437 Google: \u043f\u0443\u0441\u043a\u0430\u044e\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u044d\u0442\u0438 \u0430\u0434\u0440\u0435\u0441\u0430. \u041f\u0435\u0440\u0432\u044b\u0439 \u0430\u0434\u0440\u0435\u0441 \u0432\u043b\u0430\u0434\u0435\u043b\u0435\u0446 (\u0435\u0433\u043e \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u043b\u0435\u0436\u0438\u0442 \u0432 \u043e\u0431\u0449\u0435\u043c \u0444\u0430\u0439\u043b\u0435), \u0443 \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0445 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u043b\u0438\u0447\u043d\u043e\u0435.\nvar CLIENT_ID = \"83733902884-rgd60rvpbbora1cb5k1rm2da5n5t2n5l.apps.googleusercontent.com\";\nvar USERS = [\"petestyler@gmail.com\", \"dedalex53@gmail.com\"];\nvar SESSION_DAYS = 365;\n\nfunction sign_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(s, key_())).replace(/=+$/, \"\"); }\n\n// \u0417\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0435 \u043e\u0434\u0438\u043d \u0440\u0430\u0437 \u0432\u0440\u0443\u0447\u043d\u0443\u044e \u043f\u043e\u0441\u043b\u0435 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f: Google \u0441\u043f\u0440\u043e\u0441\u0438\u0442 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043d\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443 \u0432\u0445\u043e\u0434\u0430\nfunction authorize() {\n  UrlFetchApp.fetch(\"https://oauth2.googleapis.com/tokeninfo?id_token=x\", { muteHttpExceptions: true });\n  DriveApp.getRootFolder();\n  Logger.log(\"\u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f \u0432\u044b\u0434\u0430\u043d\u044b\");\n}\n\n// \u041a\u0442\u043e \u043f\u0440\u0438\u0448\u0451\u043b: \"\" (\u043d\u0438\u043a\u0442\u043e), \"link\" (\u043f\u043e \u043a\u043b\u044e\u0447\u0443 \u0438\u0437 \u0441\u0441\u044b\u043b\u043a\u0438) \u0438\u043b\u0438 \u0430\u0434\u0440\u0435\u0441 \u043f\u043e\u0447\u0442\u044b \u0438\u0437 \u043f\u0440\u043e\u043f\u0443\u0441\u043a\u0430 \"g:...\"\nfunction who_(k) {\n  if (!k) return \"\";\n  if (k === key_()) return \"link\";\n  var m = /^g:([^|]+)\\|(\\d+)\\|([A-Za-z0-9_\\-]+)$/.exec(k);\n  if (!m || USERS.indexOf(m[1]) < 0 || +m[2] < Date.now() || sign_(m[1] + \"|\" + m[2]) !== m[3]) return \"\";\n  return m[1];\n}\n\n// \u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435 \u043e\u0442 Google \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442\u0441\u044f \u0443 \u0441\u0430\u043c\u043e\u0433\u043e Google: \u043a\u043e\u043c\u0443 \u0432\u044b\u0434\u0430\u043d\u043e, \u0447\u044c\u044f \u043f\u043e\u0447\u0442\u0430, \u043d\u0435 \u0438\u0441\u0442\u0435\u043a\u043b\u043e \u043b\u0438\nfunction login_(idToken) {\n  var r = UrlFetchApp.fetch(\"https://oauth2.googleapis.com/tokeninfo?id_token=\" + encodeURIComponent(String(idToken || \"\")), { muteHttpExceptions: true });\n  if (r.getResponseCode() !== 200) return { ok: false, error: \"Google \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u043b \u0432\u0445\u043e\u0434\" };\n  var t = JSON.parse(r.getContentText()), email = String(t.email || \"\").toLowerCase();\n  if (t.aud !== CLIENT_ID || String(t.email_verified) !== \"true\" || +t.exp * 1000 < Date.now() ||\n      (t.iss !== \"https://accounts.google.com\" && t.iss !== \"accounts.google.com\")) return { ok: false, error: \"Google \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u043b \u0432\u0445\u043e\u0434\" };\n  if (USERS.indexOf(email) < 0) return { ok: false, error: \"\u0423 \u044d\u0442\u043e\u0439 \u043f\u043e\u0447\u0442\u044b \u043d\u0435\u0442 \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043a \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u0443\" };\n  var p = email + \"|\" + (Date.now() + SESSION_DAYS * 864e5);\n  return { ok: true, s: \"g:\" + p + \"|\" + sign_(p), email: email, nonce: t.nonce || \"\" };\n}\n\nfunction personal_(who) { return who !== \"link\" && who !== USERS[0] ? userFile_(who) : \"\"; }\n\nfunction userFile_(who) { return \"dnevniki-user-\" + who + \".json\"; }\n\n// \u041f\u0440\u0430\u0432\u043a\u0438 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u043e\u0432 \u043e\u0431\u0449\u0438\u0435 \u0434\u043b\u044f \u0432\u0441\u0435\u0445 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u043e\u0432 (\u043b\u0435\u0436\u0430\u0442 \u0432 dnevniki-sync.json).\n// \u041d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 (\u0434\u0435\u043d\u044c \u0441 n:1, \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u043d\u0435\u0442 \u0432 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u0430\u0445) \u043b\u0438\u0447\u043d\u044b\u0435: \u0443 \u043a\u0430\u0436\u0434\u043e\u0433\u043e \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 \u0432 \u0435\u0433\u043e \u0444\u0430\u0439\u043b\u0435 dnevniki-user-<\u043f\u043e\u0447\u0442\u0430>.json, \u043f\u043e\u043b\u0435 nd.\n// \u0412\u0445\u043e\u0434 \u043f\u043e \u043a\u043b\u044e\u0447\u0443 \u0438\u0437 \u0441\u0441\u044b\u043b\u043a\u0438 \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044f \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0435\u043c (\u043f\u0435\u0440\u0432\u044b\u0439 \u0430\u0434\u0440\u0435\u0441).\nfunction owner_(who) { return who === \"link\" ? USERS[0] : who; }\nvar NAMES_HIST = \"dnevniki-history.json\";   // \u043f\u0440\u0435\u0436\u043d\u0438\u0435 \u0442\u0435\u043a\u0441\u0442\u044b \u0434\u043d\u044f, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u043b\u0430 \u0431\u043e\u043b\u0435\u0435 \u043f\u043e\u0437\u0434\u043d\u044f\u044f \u043f\u0440\u0430\u0432\u043a\u0430: \u043d\u0438\u0447\u044c\u044f \u043f\u0440\u0430\u0432\u043a\u0430 \u043d\u0435 \u0442\u0435\u0440\u044f\u0435\u0442\u0441\u044f\n\nfunction newer_(a, b) { return !b || (a && (a.mt || 0) > (b.mt || 0)); }\n\n// \u0447\u0442\u0435\u043d\u0438\u0435 \u0431\u0435\u0437 \u0434\u043e\u0433\u0430\u0434\u043e\u043a: \u0435\u0441\u043b\u0438 \u0444\u0430\u0439\u043b \u0435\u0441\u0442\u044c, \u043d\u043e \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u0442\u044c \u0435\u0433\u043e \u043d\u0435 \u0432\u044b\u0448\u043b\u043e, \u0431\u0440\u043e\u0441\u0430\u0435\u043c \u043e\u0448\u0438\u0431\u043a\u0443 \u0438 \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u043c\nfunction jsonStrict_(f) {\n  if (!f) return null;\n  var t = f.getBlob().getDataAsString();\n  return t ? JSON.parse(t) : null;\n}\n\nvar HIST_MAX = 2500000;   // \u043f\u0440\u0435\u0434\u0435\u043b \u0438\u0441\u0442\u043e\u0440\u0438\u0438 \u0432 \u0431\u0430\u0439\u0442\u0430\u0445: \u0441\u0442\u0430\u0440\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0443\u0445\u043e\u0434\u044f\u0442 \u043f\u0435\u0440\u0432\u044b\u043c\u0438\nfunction history_(items) {\n  if (!items.length) return;\n  try {\n    var f = file_(NAMES_HIST), o = jsonStrict_(f) || { h: [] }, seen = {};\n    o.h = o.h || [];\n    o.h.forEach(function (x) { seen[x.d + \"\\u0001\" + x.t] = 1; });\n    items.forEach(function (x) { var id = x.d + \"\\u0001\" + x.t; if (!seen[id]) { seen[id] = 1; o.h.push(x); } });   // \u043e\u0434\u0438\u043d \u0438 \u0442\u043e\u0442 \u0436\u0435 \u0442\u0435\u043a\u0441\u0442 \u0434\u043d\u044f \u0434\u0432\u0430\u0436\u0434\u044b \u043d\u0435 \u043f\u0438\u0448\u0435\u0442\u0441\u044f\n    var js = JSON.stringify(o);\n    while (js.length > HIST_MAX && o.h.length > 1) { o.h.splice(0, Math.max(1, Math.ceil(o.h.length / 20))); js = JSON.stringify(o); }\n    if (f) f.setContent(js); else DriveApp.createFile(NAMES_HIST, js, \"text/plain\");\n  } catch (x) {\n    // \u043e\u0441\u043d\u043e\u0432\u043d\u0430\u044f \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430: \u0442\u0435\u043a\u0441\u0442\u044b \u043a\u043b\u0430\u0434\u0443\u0442\u0441\u044f \u0432 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0444\u0430\u0439\u043b, \u043f\u0440\u0430\u0432\u043a\u0430 \u0432\u0441\u0451 \u0440\u0430\u0432\u043d\u043e \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f\n    DriveApp.createFile(\"dnevniki-history-\" + Date.now() + \".json\", JSON.stringify({ h: items }), \"text/plain\");\n  }\n}\n\n// \u0447\u0442\u0435\u043d\u0438\u0435: \u043e\u0431\u0449\u0438\u0435 \u043f\u0440\u0430\u0432\u043a\u0438 \u0431\u0435\u0437 \u0447\u0443\u0436\u0438\u0445 \u043d\u043e\u0432\u044b\u0445 \u0437\u0430\u043f\u0438\u0441\u0435\u0439, \u043f\u043b\u044e\u0441 \u0441\u0432\u043e\u0438 \u043d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0438 \u0441\u0432\u043e\u0451 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435\nfunction syncOut_(who, s) {\n  var me = owner_(who), u = json_(file_(userFile_(me))) || {}, days = {}, k;\n  for (k in (s.days || {})) if (!s.days[k].n || me === USERS[0]) days[k] = s.days[k];   // \u0437\u0430\u043f\u0438\u0441\u0438 \u0434\u043e \u043f\u0435\u0440\u0435\u0435\u0437\u0434\u0430 \u0432\u0438\u0434\u0438\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0432\u043b\u0430\u0434\u0435\u043b\u0435\u0446\n  for (k in (u.nd || {})) if (newer_(u.nd[k], days[k])) days[k] = u.nd[k];   // \u0441\u0432\u043e\u044f \u043d\u043e\u0432\u0430\u044f \u0437\u0430\u043f\u0438\u0441\u044c, \u0435\u0441\u043b\u0438 \u043e\u0431\u0449\u0430\u044f \u043f\u0440\u0430\u0432\u043a\u0430 \u044d\u0442\u043e\u0433\u043e \u0434\u043d\u044f \u043d\u0435 \u043f\u043e\u0437\u0436\u0435\n  s.days = days;\n  if (personal_(who)) s.fav = u.fav || {};\n  delete s.lost;\n  return s;\n}\n\n// \u0437\u0430\u043f\u0438\u0441\u044c: \u043d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0432 \u043b\u0438\u0447\u043d\u044b\u0439 \u0444\u0430\u0439\u043b, \u043f\u0440\u0430\u0432\u043a\u0438 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u043e\u0432 \u0432 \u043e\u0431\u0449\u0438\u0439; \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0442\u044b\u0439 \u0442\u0435\u043a\u0441\u0442 \u0443\u0445\u043e\u0434\u0438\u0442 \u0432 \u0438\u0441\u0442\u043e\u0440\u0438\u044e\nfunction syncIn_(who, s, old) {\n  var me = owner_(who), uf = file_(userFile_(me)), u = jsonStrict_(uf) || {}, nd = u.nd || {}, shared = {}, hist = [], now = Date.now(), k;\n  var od = (old && old.days) || {};\n  for (k in (s.days || {})) {\n    var d = s.days[k];\n    if (!d || typeof d.t !== \"string\") continue;\n    if (d.n) { if (newer_(d, nd[k])) nd[k] = { t: d.t, w: d.w, mt: d.mt || 0, n: 1 }; continue; }\n    var o = od[k];\n    if (nd[k] && !newer_(nd[k], d)) delete nd[k];   // \u043d\u043e\u0432\u0430\u044f \u0437\u0430\u043f\u0438\u0441\u044c \u0441\u0442\u0430\u043b\u0430 \u043f\u0440\u0430\u0432\u043a\u043e\u0439 \u0434\u043d\u044f \u0438\u0437 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u043e\u0432\n    if (o && !o.n && !newer_(d, o)) {   // \u043d\u0430 \u0414\u0438\u0441\u043a\u0435 \u0443\u0436\u0435 \u0431\u043e\u043b\u0435\u0435 \u043f\u043e\u0437\u0434\u043d\u0438\u0439 \u0442\u0435\u043a\u0441\u0442; \u043f\u0440\u0438\u0441\u043b\u0430\u043d\u043d\u044b\u0439, \u0435\u0441\u043b\u0438 \u043e\u043d \u0434\u0440\u0443\u0433\u043e\u0439, \u0443\u0445\u043e\u0434\u0438\u0442 \u0432 \u0438\u0441\u0442\u043e\u0440\u0438\u044e\n      if (o.t !== d.t) hist.push({ d: k, t: d.t, mt: d.mt || 0, by: me, at: now });\n      shared[k] = o; continue;\n    }\n    // \u043f\u0440\u0435\u0436\u043d\u0438\u0439 \u0442\u0435\u043a\u0441\u0442 \u0432 \u0438\u0441\u0442\u043e\u0440\u0438\u044e; \u0441\u0432\u043e\u044e \u0436\u0435 \u043f\u0440\u0430\u0432\u043a\u0443, \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0442\u0443\u044e \u0432 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u0445 \u043f\u043e\u043b\u0443\u0447\u0430\u0441\u0430, \u043d\u0435 \u043a\u043e\u043f\u0438\u043c\n    if (o && !o.n && o.t !== d.t && !(o.by === me && (d.mt || 0) - (o.mt || 0) < 18e5)) hist.push({ d: k, t: o.t, mt: o.mt || 0, by: o.by || \"\", at: now });\n    shared[k] = { t: d.t, mt: d.mt || 0, by: o && o.t === d.t ? (o.by || me) : me };\n  }\n  for (k in od) if (!od[k].n && !shared[k]) shared[k] = od[k];   // \u0434\u0435\u043d\u044c, \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u043d\u0435\u0442 \u0443 \u044d\u0442\u043e\u0433\u043e \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430, \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f\n  // \u043f\u0435\u0440\u0435\u0435\u0437\u0434: \u043d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438, \u043b\u0435\u0436\u0430\u0432\u0448\u0438\u0435 \u0432 \u043e\u0431\u0449\u0435\u043c \u0444\u0430\u0439\u043b\u0435 \u0434\u043e \u0432\u0435\u0440\u0441\u0438\u0438 5, \u0431\u044b\u043b\u0438 \u0437\u0430\u043f\u0438\u0441\u044f\u043c\u0438 \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430 \u0438 \u0443\u0445\u043e\u0434\u044f\u0442 \u0432 \u0435\u0433\u043e \u043b\u0438\u0447\u043d\u044b\u0439 \u0444\u0430\u0439\u043b\n  var mig = {}, nm = 0;\n  for (k in od) if (od[k] && od[k].n && typeof od[k].t === \"string\") { mig[k] = { t: od[k].t, w: od[k].w, mt: od[k].mt || 0, n: 1 }; nm++; }\n  if (nm && me !== USERS[0]) {\n    var of = file_(userFile_(USERS[0])), ou = jsonStrict_(of) || {}, ond = ou.nd || {};\n    for (k in mig) if (newer_(mig[k], ond[k])) ond[k] = mig[k];\n    ou.nd = ond; var oj = JSON.stringify(ou);\n    if (of) of.setContent(oj); else DriveApp.createFile(userFile_(USERS[0]), oj, \"text/plain\");\n  } else if (nm) { for (k in mig) if (newer_(mig[k], nd[k])) nd[k] = mig[k]; }\n  (s.lost || []).forEach(function (x) { if (x && typeof x.t === \"string\") hist.push({ d: String(x.d), t: x.t, mt: x.mt || 0, by: me, at: now, lost: 1 }); });\n  history_(hist);\n  u.nd = nd;\n  if (personal_(who)) u.fav = s.fav || {};\n  var uj = JSON.stringify(u);\n  if (uf) uf.setContent(uj); else DriveApp.createFile(userFile_(me), uj, \"text/plain\");\n  s.days = shared;\n  delete s.lost;\n  if (personal_(who)) s.fav = (old && old.fav) || {};\n  return s;\n}\n\n// \u041f\u0430\u0440\u043e\u043b\u044c \u043d\u0430 \u0434\u043d\u0435\u0432\u043d\u0438\u043a \u043f\u0440\u0438\u0432\u044f\u0437\u0430\u043d \u043a \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0443: \u0432 \u043b\u0438\u0447\u043d\u043e\u043c \u0444\u0430\u0439\u043b\u0435 \u043b\u0435\u0436\u0430\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u043e\u043b\u044c, \u043e\u0442\u043f\u0435\u0447\u0430\u0442\u043e\u043a PBKDF2 \u0438 \u0447\u0438\u0441\u043b\u043e \u043f\u043e\u0432\u0442\u043e\u0440\u043e\u0432.\n// lock: \u043e\u0431\u044a\u0435\u043a\u0442, \u043f\u0430\u0440\u043e\u043b\u044c \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d; false, \u043f\u0430\u0440\u043e\u043b\u044c \u0443\u0431\u0440\u0430\u043d; \u043f\u043e\u043b\u044f \u043d\u0435\u0442, \u043f\u0430\u0440\u043e\u043b\u044c \u0432 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0435 \u0435\u0449\u0451 \u043d\u0435 \u0437\u0430\u0434\u0430\u0432\u0430\u043b\u0441\u044f\nfunction lockOut_(o) { return { ok: true, lock: (o && o.lock) || null, off: !!(o && o.lock === false) }; }\n\nfunction setLock_(who, b) {\n  if (who === \"link\") return { ok: false, error: \"\u041f\u0430\u0440\u043e\u043b\u044c \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e\u0441\u043b\u0435 \u0432\u0445\u043e\u0434\u0430 \u0447\u0435\u0440\u0435\u0437 Google\" };\n  var r = b.lock, rec = false, b64 = /^[A-Za-z0-9+\\/=]{8,64}$/;\n  if (r !== null) {\n    if (!r || typeof r.s !== \"string\" || typeof r.h !== \"string\" || !b64.test(r.s) || !b64.test(r.h) ||\n        typeof r.n !== \"number\" || r.n % 1 !== 0 || r.n < 200000 || r.n > 2000000) return { ok: false, error: \"\u043f\u0430\u0440\u043e\u043b\u044c\" };\n    rec = { s: r.s, h: r.h, n: r.n };\n  }\n  var lock = LockService.getScriptLock();\n  lock.waitLock(20000);\n  try {\n    var n = userFile_(who), f = file_(n), o = json_(f) || {};\n    // init: \u043f\u0435\u0440\u0435\u043d\u043e\u0441 \u043f\u0440\u0435\u0436\u043d\u0435\u0433\u043e \u043f\u0430\u0440\u043e\u043b\u044f \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430, \u043d\u0435 \u043f\u0435\u0440\u0435\u0431\u0438\u0432\u0430\u0435\u0442 \u0442\u043e, \u0447\u0442\u043e \u0432 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0435 \u0443\u0436\u0435 \u0437\u0430\u0434\u0430\u043d\u043e \u0438\u043b\u0438 \u0443\u0431\u0440\u0430\u043d\u043e\n    if (b.init && o.lock !== undefined) return lockOut_(o);\n    o.lock = rec;\n    if (f) f.setContent(JSON.stringify(o)); else DriveApp.createFile(n, JSON.stringify(o), \"text/plain\");\n    return lockOut_(o);\n  } finally { lock.releaseLock(); }\n}\n\nfunction json_(f) { if (!f) return null; try { return JSON.parse(f.getBlob().getDataAsString()); } catch (x) { return null; } }\n\nfunction key_() { return KEY_CONST || PropertiesService.getScriptProperties().getProperty(\"KEY\"); }\n\n// \u0417\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0435 \u043e\u0434\u0438\u043d \u0440\u0430\u0437 \u0432\u0440\u0443\u0447\u043d\u0443\u044e: \u0441\u043e\u0437\u0434\u0430\u0451\u0442 \u043a\u043b\u044e\u0447. \u0415\u0433\u043e \u043f\u043e\u043a\u0430\u0436\u0435\u0442 \u0436\u0443\u0440\u043d\u0430\u043b \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f.\nfunction setup() {\n  if (!key_()) PropertiesService.getScriptProperties().setProperty(\"KEY\", Utilities.getUuid().replace(/-/g, \"\"));\n  Logger.log(\"\u041a\u041b\u042e\u0427: \" + key_());\n}\n\nfunction name_(f) {\n  if (!f || f === \"sync\") return NAMES.sync;\n  if (f === \"base\") return NAMES.base;\n  var m = /^thumbs-(\\d{4})$/.exec(f);\n  if (m) return \"dnevniki-thumbs-\" + m[1] + \".json\";\n  if (f === \"photos\") return \"dnevniki-photos.json\";   // \u0441\u043f\u0438\u0441\u043e\u043a \u0444\u043e\u0442\u043e, \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0447\u0438\u0442\u0430\u0442\u0435\u043b\u0435\u043c: {ph:{\u0438\u043c\u044f:{p:\"2004/\u0438\u043c\u044f.jpg\",mt:...}}}\n  return null;\n}\n\nfunction file_(n) { var it = DriveApp.getFilesByName(n); return it.hasNext() ? it.next() : null; }\n\nfunction out_(o) {\n  return ContentService.createTextOutput(typeof o === \"string\" ? o : JSON.stringify(o)).setMimeType(ContentService.MimeType.TEXT);\n}\n\nfunction photo_(p) {\n  // p = \"2004/\u0438\u043c\u044f.jpg\"\n  var parts = String(p).split(\"/\");\n  if (parts.length !== 2 || /\\.\\./.test(p)) return \"\";\n  var roots = DriveApp.getFoldersByName(PHOTO_FOLDER);\n  while (roots.hasNext()) {\n    var r = roots.next(), ys = r.getFoldersByName(parts[0]);\n    if (!ys.hasNext()) continue;\n    var fs = ys.next().getFilesByName(parts[1]);\n    if (fs.hasNext()) {\n      var b = fs.next().getBlob();\n      return \"data:\" + b.getContentType() + \";base64,\" + Utilities.base64Encode(b.getBytes());\n    }\n  }\n  return \"\";\n}\n\nfunction doGet(e) {\n  var who = who_(e.parameter.k);\n  if (!who) return out_(\"\");\n  var a = e.parameter.a || \"get\";\n  if (a === \"ping\") return out_(\"dnevniki-ok-\" + VERSION);\n  if (a === \"aistatus\") return out_({ ok: true, hasKey: !!geminiKey_(), v: VERSION });\n  if (a === \"photo\") return out_(photo_(e.parameter.p));\n  if (a === \"lock\") return out_(who === \"link\" ? { ok: false } : lockOut_(json_(file_(userFile_(who)))));\n  var n = name_(e.parameter.f), f = n && file_(n);\n  if (a === \"ver\") return out_(f ? String(f.getLastUpdated().getTime()) : \"\");\n  var txt = f ? f.getBlob().getDataAsString() : \"\";\n  if (n === NAMES.sync && txt) {\n    var s = json_(f);   // \u0437\u0430\u0448\u0438\u0444\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u043f\u0430\u0440\u043e\u043b\u0435\u043c \u0444\u0430\u0439\u043b \u043d\u0435 \u0440\u0430\u0437\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044f \u0438 \u043e\u0442\u0434\u0430\u0451\u0442\u0441\u044f \u043a\u0430\u043a \u0435\u0441\u0442\u044c\n    if (s) txt = JSON.stringify(syncOut_(who, s));\n  }\n  return out_(txt);\n}\n\nfunction doPost(e) {\n  var b;\n  try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: \"json\" }); }\n  if (b.a === \"login\") return out_(login_(b.t));\n  var who = who_(b.k);\n  if (!who) return out_({ ok: false, error: \"\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043a\u043b\u044e\u0447\" });\n  if (b.a === \"putphoto\") return putPhoto_(b);\n  if (b.a === \"setlock\") return out_(setLock_(who, b));\n  if (b.a === \"setai\") return out_(setAi_(who, b));\n  if (b.a === \"ask\") return out_(askGemini_(b));\n  var n = name_(b.f);\n  if (!n) return out_({ ok: false, error: \"\u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430\" });\n  var lock = LockService.getScriptLock();\n  lock.waitLock(20000);\n  try {\n    var f = file_(n), data = b.data;\n    if (n === NAMES.sync) {\n      // \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u0438 \u043d\u043e\u0432\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0443\u0445\u043e\u0434\u044f\u0442 \u0432 \u043b\u0438\u0447\u043d\u044b\u0439 \u0444\u0430\u0439\u043b (\u043f\u0430\u0440\u043e\u043b\u044c \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430 \u0432 \u043d\u0451\u043c \u043d\u0435 \u0442\u0440\u043e\u0433\u0430\u0435\u0442\u0441\u044f), \u043f\u0440\u0430\u0432\u043a\u0438 \u0441\u0442\u0430\u0440\u044b\u0445 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u043e\u0432 \u043e\u0431\u0449\u0438\u0435\n      var s = null; try { s = JSON.parse(data); } catch (x) {}\n      if (s && s.days) data = JSON.stringify(syncIn_(who, s, json_(f)));\n    }\n    if (f) f.setContent(data); else DriveApp.createFile(n, data, \"text/plain\");\n  } finally { lock.releaseLock(); }\n  return out_({ ok: true });\n}\n\n// \u0424\u043e\u0442\u043e, \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u043d\u043e\u0435 \u0432 \u0447\u0438\u0442\u0430\u043b\u043a\u0435: \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f \u0432 \u0424\u043e\u0442\u043e/\u0413\u041e\u0414/\u0438\u043c\u044f.jpg \u0438 \u043f\u043e\u043f\u0430\u0434\u0430\u0435\u0442 \u0432 \u0441\u043f\u0438\u0441\u043e\u043a dnevniki-photos.json\nfunction putPhoto_(b) {\n  var m = /^(\\d{4})\\/([0-9A-Za-z_\\-]+\\.jpg)$/.exec(String(b.p || \"\"));\n  if (!m || String(b.data || \"\").indexOf(\"data:\") !== 0) return out_({ ok: false, error: \"\u0444\u043e\u0442\u043e\" });\n  var lock = LockService.getScriptLock();\n  lock.waitLock(30000);\n  try {\n    var roots = DriveApp.getFoldersByName(PHOTO_FOLDER);\n    var root = roots.hasNext() ? roots.next() : DriveApp.createFolder(PHOTO_FOLDER);\n    var ys = root.getFoldersByName(m[1]);\n    var yd = ys.hasNext() ? ys.next() : root.createFolder(m[1]);\n    var old = yd.getFilesByName(m[2]);\n    if (!old.hasNext()) {\n      var bytes = Utilities.base64Decode(String(b.data).split(\",\")[1]);\n      yd.createFile(Utilities.newBlob(bytes, \"image/jpeg\", m[2]));\n    }\n    var f = file_(NAMES_PHOTOS), idx = { ph: {} };\n    if (f) { try { idx = JSON.parse(f.getBlob().getDataAsString()); } catch (x) {} }\n    idx.ph = idx.ph || {};\n    idx.ph[m[2]] = { p: b.p, mt: Date.now() };\n    var js = JSON.stringify(idx);\n    if (f) f.setContent(js); else DriveApp.createFile(NAMES_PHOTOS, js, \"text/plain\");\n  } finally { lock.releaseLock(); }\n  return out_({ ok: true });\n}\nvar NAMES_PHOTOS = \"dnevniki-photos.json\";\n\n// ---------- \u041f\u043e\u043c\u043e\u0449\u043d\u0438\u043a Gemini (\u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u044b\u0439 \u043a\u043b\u044e\u0447 \u0445\u0440\u0430\u043d\u0438\u0442\u0441\u044f \u0432 \u0441\u0432\u043e\u0439\u0441\u0442\u0432\u0430\u0445 \u0441\u043a\u0440\u0438\u043f\u0442\u0430, \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0431\u0435\u0437 VPN \u0432 \u0420\u0424) ----------\nvar GEMINI_MODELS_PLAN = [\"gemini-3.5-flash-lite\", \"gemini-flash-lite-latest\", \"gemini-3.1-flash-lite\", \"gemini-3.5-flash\"];\nvar GEMINI_MODELS_ANS = [\"gemini-3.5-flash\", \"gemini-3.5-flash-lite\", \"gemini-flash-lite-latest\", \"gemini-3.8-flash\", \"gemini-3.1-flash-lite\"];\n\nfunction geminiKey_() {\n  return String(PropertiesService.getScriptProperties().getProperty(\"GEMINI_API_KEY\") || \"\").trim();\n}\n\n// \u041c\u043e\u0436\u043d\u043e \u0437\u0430\u0434\u0430\u0442\u044c \u043a\u043b\u044e\u0447 \u0432\u0440\u0443\u0447\u043d\u0443\u044e \u043f\u0440\u044f\u043c\u043e \u0432 \u0440\u0435\u0434\u0430\u043a\u0442\u043e\u0440\u0435 Apps Script: setGeminiKey(\"...\")\nfunction setGeminiKey(apiKey) {\n  var k = String(apiKey || \"\").trim();\n  if (k) PropertiesService.getScriptProperties().setProperty(\"GEMINI_API_KEY\", k);\n  else PropertiesService.getScriptProperties().deleteProperty(\"GEMINI_API_KEY\");\n  Logger.log(k ? \"\u041a\u043b\u044e\u0447 Gemini \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d\" : \"\u041a\u043b\u044e\u0447 Gemini \u0443\u0434\u0430\u043b\u0451\u043d\");\n}\n\nfunction geminiCall_(apiKey, payload, models) {\n  var list = models || GEMINI_MODELS_ANS;\n  var lastErr = { ok: false, code: \"NET\", error: \"\u041d\u0435\u0442 \u043e\u0442\u0432\u0435\u0442\u0430 \u043e\u0442 Gemini\" };\n  for (var i = 0; i < list.length; i++) {\n    var model = list[i];\n    var url = \"https://generativelanguage.googleapis.com/v1beta/models/\" + model + \":generateContent?key=\" + encodeURIComponent(apiKey);\n    try {\n      var resp = UrlFetchApp.fetch(url, {\n        method: \"post\",\n        contentType: \"application/json\",\n        payload: JSON.stringify(payload),\n        muteHttpExceptions: true\n      });\n      var code = resp.getResponseCode();\n      var raw = resp.getContentText() || \"\";\n      var data = null;\n      try { data = JSON.parse(raw); } catch (x) {}\n      if (code === 200 && data && data.candidates && data.candidates.length) {\n        var parts = (data.candidates[0].content && data.candidates[0].content.parts) || [];\n        var out = [];\n        for (var j = 0; j < parts.length; j++) {\n          if (parts[j] && !parts[j].thought && typeof parts[j].text === \"string\") out.push(parts[j].text);\n        }\n        var txt = out.join(\"\").trim();\n        if (txt) return { ok: true, text: txt, model: model };\n      }\n      var msg = (data && data.error && data.error.message) ? String(data.error.message) : raw.slice(0, 220);\n      if (/location is not supported|failed_precondition|region/i.test(msg)) {\n        return { ok: false, code: \"GEO\", error: msg };\n      }\n      if (code === 401 || /api key not valid|api_key_invalid|permission_denied/i.test(msg)) {\n        return { ok: false, code: \"BAD_KEY\", error: msg };\n      }\n      if (code === 429 || /quota|resource_exhausted|rate/i.test(msg)) {\n        lastErr = { ok: false, code: \"QUOTA\", error: msg };\n        continue;\n      }\n      if (code === 404 || code === 503 || code === 500) {\n        lastErr = { ok: false, code: \"TEMP\", error: msg };\n        continue;\n      }\n      lastErr = { ok: false, code: \"API\", error: msg || (\"HTTP \" + code) };\n    } catch (e) {\n      lastErr = { ok: false, code: \"NET\", error: String(e && e.message || e) };\n    }\n  }\n  return lastErr;\n}\n\nfunction setAi_(who, b) {\n  if (who !== \"link\" && who !== USERS[0]) return { ok: false, code: \"DENIED\", error: \"\u041c\u0435\u043d\u044f\u0442\u044c \u043a\u043b\u044e\u0447 \u043c\u043e\u0436\u0435\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0432\u043b\u0430\u0434\u0435\u043b\u0435\u0446\" };\n  var k = String(b.apiKey || \"\").trim();\n  if (!k) {\n    PropertiesService.getScriptProperties().deleteProperty(\"GEMINI_API_KEY\");\n    return { ok: true, hasKey: false };\n  }\n  var probe = geminiCall_(k, {\n    contents: [{ role: \"user\", parts: [{ text: \"\u041e\u0442\u0432\u0435\u0442\u044c \u043e\u0434\u043d\u0438\u043c \u0441\u043b\u043e\u0432\u043e\u043c: \u0434\u0430\" }] }],\n    generationConfig: { maxOutputTokens: 64, temperature: 0 }\n  }, GEMINI_MODELS_PLAN);\n  if (!probe.ok && (probe.code === \"BAD_KEY\" || probe.code === \"GEO\")) return probe;\n  PropertiesService.getScriptProperties().setProperty(\"GEMINI_API_KEY\", k);\n  return { ok: true, hasKey: true, model: probe.model || GEMINI_MODELS_PLAN[0], warn: probe.ok ? \"\" : probe.code };\n}\n\nfunction askGemini_(b) {\n  var apiKey = geminiKey_();\n  if (!apiKey) return { ok: false, code: \"NO_KEY\", error: \"\u041a\u043b\u044e\u0447 Gemini \u043d\u0435 \u0437\u0430\u0434\u0430\u043d\" };\n  var mode = String(b.mode || \"answer\");\n  var question = String(b.question || \"\").trim().slice(0, 1000);\n  if (!question) return { ok: false, code: \"EMPTY\", error: \"\u041f\u0443\u0441\u0442\u043e\u0439 \u0432\u043e\u043f\u0440\u043e\u0441\" };\n  var payload;\n  if (mode === \"plan\") {\n    var yrs = Array.isArray(b.years) ? b.years.join(\", \") : \"\";\n    payload = {\n      systemInstruction: {\n        parts: [{\n          text: \"\u0422\u044b \u043f\u043b\u0430\u043d\u0438\u0440\u043e\u0432\u0449\u0438\u043a \u043f\u043e\u0438\u0441\u043a\u0430 \u043f\u043e \u043b\u0438\u0447\u043d\u044b\u043c \u0440\u0443\u0441\u0441\u043a\u043e\u044f\u0437\u044b\u0447\u043d\u044b\u043c \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u0430\u043c. \u0412\u0435\u0440\u043d\u0438 \u0441\u0442\u0440\u043e\u0433\u043e JSON \u0431\u0435\u0437 \u043f\u043e\u044f\u0441\u043d\u0435\u043d\u0438\u0439: {\\\"terms\\\":[\\\"\u043a\u043e\u0440\u0435\u043d\u044c1\\\",\\\"\u0441\u0438\u043d\u043e\u043d\u0438\u043c2\\\"],\\\"years\\\":[],\\\"intent\\\":\\\"count|find|summary|general\\\"}. \u0412 terms \u0434\u0430\u0439 6-14 \u043a\u043e\u0440\u043e\u0442\u043a\u0438\u0445 \u0440\u0443\u0441\u0441\u043a\u0438\u0445 \u043e\u0441\u043d\u043e\u0432 \u0441\u043b\u043e\u0432 (4-9 \u0431\u0443\u043a\u0432, \u0431\u0435\u0437 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439, \u0432 \u043d\u0438\u0436\u043d\u0435\u043c \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0435) \u043f\u043e \u0441\u043c\u044b\u0441\u043b\u0443 \u0432\u043e\u043f\u0440\u043e\u0441\u0430 \u0438 \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0445 \u0442\u0435\u043c (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 \u0434\u043b\u044f \u0444\u0443\u0442\u0431\u043e\u043b\u0430: \u0444\u0443\u0442\u0431\u043e\u043b, \u043c\u044f\u0447, \u043c\u0430\u0442\u0447, \u0433\u043e\u043b, \u0441\u0442\u0430\u0434\u0438\u043e\u043d, \u0441\u043f\u0430\u0440\u0442\u0430\u043a, \u0434\u0438\u043d\u0430\u043c\u043e, \u0432\u043e\u0440\u043e\u0442, \u0441\u044b\u0433\u0440\u0430). \u0412 years \u0443\u043a\u0430\u0436\u0438 \u0442\u043e\u043b\u044c\u043a\u043e \u044f\u0432\u043d\u043e \u043d\u0430\u0437\u0432\u0430\u043d\u043d\u044b\u0435 \u0432 \u0432\u043e\u043f\u0440\u043e\u0441\u0435 \u0433\u043e\u0434\u044b (\u0447\u0438\u0441\u043b\u0430\u043c\u0438), \u0438\u043d\u0430\u0447\u0435 \u043f\u0443\u0441\u0442\u043e\u0439 \u043c\u0430\u0441\u0441\u0438\u0432 [].\"\n        }]\n      },\n      contents: [{ role: \"user\", parts: [{ text: \"\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0435 \u0433\u043e\u0434\u044b: \" + yrs + \"\\n\u0412\u043e\u043f\u0440\u043e\u0441: \" + question }] }],\n      generationConfig: { responseMimeType: \"application/json\", temperature: 0.1, maxOutputTokens: 512 }\n    };\n    return geminiCall_(apiKey, payload, GEMINI_MODELS_PLAN);\n  }\n  var ctx = String(b.context || \"\").slice(0, 52000);\n  var stats = String(b.stats || \"\").slice(0, 1200);\n  payload = {\n    systemInstruction: {\n      parts: [{\n        text: \"\u0422\u044b \u0432\u043d\u0438\u043c\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0439, \u0442\u0430\u043a\u0442\u0438\u0447\u043d\u044b\u0439 \u0438 \u0436\u0438\u0432\u043e\u0439 \u043f\u043e\u043c\u043e\u0449\u043d\u0438\u043a \u043f\u043e \u043b\u0438\u0447\u043d\u044b\u043c \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u0430\u043c. \u041e\u0442\u0432\u0435\u0447\u0430\u0439 \u043f\u043e-\u0440\u0443\u0441\u0441\u043a\u0438, \u043e\u043f\u0438\u0440\u0430\u044f\u0441\u044c \u0441\u0442\u0440\u043e\u0433\u043e \u043d\u0430 \u043f\u0435\u0440\u0435\u0434\u0430\u043d\u043d\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0438 \u0441\u0432\u043e\u0434\u043a\u0443. \u041d\u0435 \u0432\u044b\u0434\u0443\u043c\u044b\u0432\u0430\u0439 \u0441\u043e\u0431\u044b\u0442\u0438\u044f \u0438 \u0434\u0430\u0442\u044b. \u041a\u0430\u0436\u0434\u0443\u044e \u0443\u043f\u043e\u043c\u044f\u043d\u0443\u0442\u0443\u044e \u0434\u0430\u0442\u0443 \u043f\u0438\u0448\u0438 \u0441\u0442\u0440\u043e\u0433\u043e \u0432 \u0432\u0438\u0434\u0435 [[YYYY-MM-DD]] (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 [[2004-06-15]]), \u0447\u0442\u043e\u0431\u044b \u0447\u0438\u0442\u0430\u043b\u043a\u0430 \u0441\u0434\u0435\u043b\u0430\u043b\u0430 \u0435\u0451 \u043a\u043b\u0438\u043a\u0430\u0431\u0435\u043b\u044c\u043d\u043e\u0439 \u0441\u0441\u044b\u043b\u043a\u043e\u0439. \u041f\u0438\u0448\u0438 \u043a\u043e\u0440\u043e\u0442\u043a\u043e, \u044f\u0441\u043d\u043e, \u0441 \u0436\u0438\u0432\u044b\u043c\u0438 \u0446\u0438\u0442\u0430\u0442\u0430\u043c\u0438 \u0438\u0437 \u0442\u0435\u043a\u0441\u0442\u0430 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u0430, \u0431\u0435\u0437 \u0434\u043b\u0438\u043d\u043d\u043e\u0433\u043e \u0438 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u0433\u043e \u0442\u0438\u0440\u0435 (\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439 \u0434\u0435\u0444\u0438\u0441 - \u0438\u043b\u0438 \u0434\u0432\u043e\u0435\u0442\u043e\u0447\u0438\u0435). \u0415\u0441\u043b\u0438 \u0432\u043e\u043f\u0440\u043e\u0441 '\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0440\u0430\u0437', \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u043d\u0430\u0437\u043e\u0432\u0438 \u0442\u043e\u0447\u043d\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u0438\u0437 \u0441\u0432\u043e\u0434\u043a\u0438 \u0438 \u0443\u0442\u043e\u0447\u043d\u0438, \u0435\u0441\u043b\u0438 \u0447\u0430\u0441\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0435\u0439 \u043d\u0435 \u043f\u0440\u043e \u044d\u0442\u0443 \u0442\u0435\u043c\u0443.\"\n      }]\n    },\n    contents: [{ role: \"user\", parts: [{ text: \"\u0412\u043e\u043f\u0440\u043e\u0441: \" + question + (stats ? \"\\n\\n\u0421\u0432\u043e\u0434\u043a\u0430 \u043f\u043e\u0438\u0441\u043a\u0430:\\n\" + stats : \"\") + \"\\n\\n\u041d\u0430\u0439\u0434\u0435\u043d\u043d\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0434\u043d\u0435\u0432\u043d\u0438\u043a\u0430:\\n\" + ctx }] }],\n    generationConfig: { temperature: 0.35, maxOutputTokens: 4096 }\n  };\n  return geminiCall_(apiKey, payload, GEMINI_MODELS_ANS);\n}\n";
 var SITE_URL="https://petestyler.github.io/dnevniki/";
 function wizKey(){var k=safeLS(function(){return localStorage.getItem("dn_wiz_key")});if(!k){var a=new Uint8Array(16);crypto.getRandomValues(a);k=[].map.call(a,function(x){return ("0"+x.toString(16)).slice(-2)}).join("");safeLS(function(){localStorage.setItem("dn_wiz_key",k)})}return k}
 function copyText(t,okMsg){
@@ -3563,7 +4113,12 @@ function openSettings(){
     '<div class="setsec pw"><h3>Пароль</h3><p class="mt2" id="pwt"></p><div class="acts"><button class="pill sm" id="pwset"></button><button class="pill sm dng" id="pwoff" hidden>Убрать пароль</button></div></div>'+
     (window.__SHELL&&window.__devlock?'<div class="setsec" id="dlock"><h3>Пароль на дневник</h3><p class="mt2">'+(window.__devlock.who()?(window.__devlock.has()?"Пароль установлен для "+esc(window.__devlock.who())+": дневник спрашивает его на всех твоих устройствах при каждом открытии и после перерыва в 5 минут.":"Пароля нет. Пароль ставится на аккаунт "+esc(window.__devlock.who())+" и действует на всех устройствах, где выполнен вход в него."):(window.__devlock.has()?"Пароль установлен: дневник спрашивает его при каждом открытии и после перерыва в 5 минут.":"Пароля нет. С паролем дневник на этом устройстве открывается только после его ввода."))+'</p><div class="acts"><button class="pill sm'+(window.__devlock.has()?"":" pri")+'" id="dlset">'+(window.__devlock.has()?"Сменить пароль":"Установить пароль")+'</button>'+(window.__devlock.has()?'<button class="pill sm dng" id="dloff">Убрать пароль</button>':"")+'</div></div>':"")+
     (window.__SHELL?'<div class="setsec vfirst" id="acc"><h3>Вход</h3>'+(window.__IOSWEB?'<p class="mt2">У значка на экране «Домой» свой вход. Скопируй пропуск и вставь его в значке.</p><div class="acts"><button class="pill sm pri" id="accpass">Скопировать пропуск для значка</button></div>':"")+'<div class="acts"><button class="pill sm" id="accout">Выйти</button></div><div class="pst" id="accst"></div></div>':"")+
-    '<div class="setsec vfirst"><h3>Версия</h3><p class="mt2">Сборка от '+BUILD+'</p></div>'+
+    '<div class="setsec" id="aisec"><h3>Помощник Gemini</h3><div class="ai-badge off" id="aibadge"><i></i><span>Проверяю…</span></div>'+
+    '<p class="mt2">Отвечает на вопросы по всем дневникам прямо из строки поиска. С обновлённым скриптом на Google Диске работает без VPN на всех устройствах.</p>'+
+    '<input class="fld" id="aikey" type="password" autocomplete="off" spellcheck="false" placeholder="Ключ Google AI Studio (AIza… или AQ…)">'+
+    '<div class="acts"><button class="pill sm pri" id="aisave">Сохранить ключ</button><button class="pill sm dng" id="aidel" hidden>Убрать ключ</button><a class="pill sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Получить ключ</a></div>'+
+    '<div class="pst" id="aist"></div></div>'+
+    '<div class="setsec vfirst vver"><h3>Версия</h3><p class="mt2">Сборка от '+BUILD+'</p></div>'+
     '<div class="setsec sydrive"><h3>Google Диск</h3><p class="mt2">Записи и фото сохраняются на твоём Диске и подтягиваются на других устройствах.</p><div class="acts"><button class="pill sm pri" id="syw">Подключить мой Google Диск по шагам</button></div><p class="mt2" style="margin-top:14px">Если адрес и ключ уже есть, впиши их:</p>'+
     '<input class="fld" id="syu" placeholder="Адрес синхронизации (https://script.google.com/…)"><input class="fld" id="syk" placeholder="Ключ"><div class="acts"><button class="pill sm pri" id="syon">Включить и синхронизировать</button><button class="pill sm dng" id="syoff" hidden>Выключить</button></div><div class="acts"><button class="pill sm" id="sycode" hidden>Скопировать код для телефона</button><button class="pill sm" id="sypush" hidden>Отправить дневник на Диск</button></div><div class="pst" id="syst"></div></div>'+
     '<div class="setsec"><h3>Копия записей</h3><p class="mt2">Файл со всеми твоими записями и вклеенными фото. Пригодится, если сменишь компьютер или телефон.</p><div class="acts"><button class="pill sm" id="bkx">Сохранить копию</button><button class="pill sm" id="bki">Вернуть из копии</button></div></div></div></div>';
@@ -3600,12 +4155,114 @@ function openSettings(){
   $("syoff").onclick=function(){SY=null;safeLS(function(){localStorage.setItem("dn_sync",JSON.stringify({off:1}))});syShow();$("syst").textContent="Выключено"};
   $("mx").onclick=function(){closeOv(m)};
   $("dlm").onclick=downloadModel;
+  var moveLens=function(){
+    var vch=$("vch");if(!vch)return;
+    var L=vch.querySelector(".vlens");if(!L){L=document.createElement("span");L.className="vlens";vch.insertBefore(L,vch.firstChild)}
+    var on=vch.querySelector(".vopt.on");if(!on){L.style.opacity=0;return}
+    var l=on.offsetLeft,t=on.offsetTop,r=vch.clientWidth-l-on.offsetWidth,b=vch.clientHeight-t-on.offsetHeight;
+    var pl=parseFloat(L.style.left),first=isNaN(pl)||L.style.opacity==="0"||!L.style.opacity;
+    if(first){L.style.transition="none";L.style.left=l+"px";L.style.right=r+"px";L.style.top=t+"px";L.style.bottom=b+"px";L.offsetWidth;L.style.transition="";L.style.opacity=1;return}
+    var fwd=l>pl||t>parseFloat(L.style.top);
+    var lead=".34s cubic-bezier(.22,1,.36,1)",tail=".56s cubic-bezier(.22,1,.36,1) .12s";
+    L.style.transition=fwd?"left "+tail+",top "+tail+",right "+lead+",bottom "+lead+",opacity .3s":"left "+lead+",top "+lead+",right "+tail+",bottom "+tail+",opacity .3s";
+    L.style.left=l+"px";L.style.right=r+"px";L.style.top=t+"px";L.style.bottom=b+"px";
+  };
   var mark=function(){pickVariant().then(function(pv){
     [].forEach.call(document.querySelectorAll(".vopt"),function(b){b.classList.toggle("on",b.dataset.m===pv.m)});
+    requestAnimationFrame(moveLens);
     var ok=modelMark(pv.v);if($("dlm")){$("dlm").textContent=ok?"Модель уже скачана":"Скачать модель для голоса";$("dlm").disabled=ok||DL_STATE.busy}
   })};
   $("vch").onclick=function(e){if(DL_STATE.busy){toast("Дождись окончания скачивания");return}var b=e.target.closest(".vopt");if(!b)return;safeLS(function(){localStorage.setItem("dn_voice",b.dataset.m)});releaseVoice();mark()};
   mark();syncDlUi();
+  // Помощник Gemini: статус, сохранение ключа на Диск (без VPN) или локально
+  (function(){
+    var bd=$("aibadge"),inp=$("aikey"),st=$("aist"),del=$("aidel"),sv=$("aisave");
+    if(!bd||!inp)return;
+    var lk=aiLocalKey();if(lk)inp.placeholder="Ключ задан на этом устройстве (введите новый для замены)";
+    function setBadge(on,txt){
+      bd.classList.toggle("off",!on);bd.querySelector("span").textContent=txt;
+      var who=window.__devlock&&window.__devlock.who?String(window.__devlock.who()||"").toLowerCase():"";
+      var hideForGuest=!!(AI_SRV.hasKey&&who&&who!=="petestyler@gmail.com");
+      inp.hidden=hideForGuest;sv.hidden=hideForGuest;
+      var acts=sv.parentNode;if(acts){var lnk=acts.querySelector("a");if(lnk)lnk.hidden=hideForGuest}
+      if(del)del.hidden=hideForGuest||!(on&&(!!aiLocalKey()||AI_SRV.hasKey));
+    }
+    function refreshStatus(){
+      var hasLoc=!!aiLocalKey();
+      if(SY&&SY.url&&SY.key){
+        fetch(SY.url+"?a=aistatus&k="+encodeURIComponent(SY.key),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+          if(j&&j.ok){
+            AI_SRV={checked:true,hasKey:!!j.hasKey,v:j.v||6};
+            if(j.hasKey)setBadge(true,"Подключён через Google Диск · без VPN");
+            else if(hasLoc)setBadge(true,"Работает по локальному ключу");
+            else setBadge(false,"Не подключён");
+          }else{
+            AI_SRV={checked:true,hasKey:false,v:5};
+            setBadge(hasLoc,hasLoc?"Работает по локальному ключу":"Не подключён (скрипт Диска версии 5)");
+          }
+        }).catch(function(){setBadge(hasLoc,hasLoc?"Работает по локальному ключу":"Не подключён")});
+      }else{
+        setBadge(hasLoc,hasLoc?"Работает по локальному ключу":"Не подключён");
+      }
+    }
+    refreshStatus();
+    sv.onclick=function(){
+      var k=inp.value.trim();if(!k){st.textContent="Вставьте ключ Google AI Studio (начинается с AIza…)";return}
+      sv.disabled=true;st.textContent="Проверяю и сохраняю ключ…";
+      if(SY&&SY.url&&SY.key){
+        aiFetchTimeout(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a:"setai",k:SY.key,apiKey:k})},25000).then(function(r){return r.json()}).then(function(j){
+          sv.disabled=false;
+          if(j&&j.ok){
+            aiSetLocalKey("");inp.value="";
+            st.textContent="Готово! Ключ сохранён на Google Диске и работает без VPN на всех устройствах.";
+            refreshStatus();return;
+          }
+          if(j&&j.error==="имя файла"){
+            // Старый Code.gs на Диске: сохраняем локально как запасной вариант
+            aiSetLocalKey(k);inp.value="";
+            st.textContent="Ключ сохранён на этом устройстве. Чтобы заработало без VPN и у отца, обновите Code.gs на Диске.";
+            refreshStatus();return;
+          }
+          if(j&&j.code==="BAD_KEY"){st.textContent="Ключ не подошёл. Проверьте, что он скопирован целиком.";return}
+          if(j&&j.code==="DENIED"){aiSetLocalKey(k);inp.value="";st.textContent="Сохранено на этом устройстве.";refreshStatus();return}
+          st.textContent=(j&&j.error)||"Не удалось проверить ключ";
+        },function(){
+          sv.disabled=false;aiSetLocalKey(k);inp.value="";
+          st.textContent="Нет связи с Диском, ключ сохранён локально на этом устройстве.";
+          refreshStatus();
+        });
+      }else{
+        aiDirectCall(k,"answer","Ответь одним словом: да","","",[]).then(function(r){
+          sv.disabled=false;
+          if(r&&r.code==="BAD_KEY"){st.textContent="Ключ не подошёл. Проверьте, что он скопирован целиком.";return}
+          aiSetLocalKey(k);inp.value="";
+          st.textContent=r&&r.ok?"Готово! Ключ проверен и сохранён на этом устройстве.":"Ключ сохранён. Если в вашем регионе Gemini закрыт, включите VPN.";
+          refreshStatus();
+        });
+      }
+    };
+    if(del)del.onclick=function(){
+      aiSetLocalKey("");
+      if(SY&&SY.url&&SY.key&&AI_SRV.hasKey){
+        fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a:"setai",k:SY.key,apiKey:""})}).then(function(){st.textContent="Ключ удалён";refreshStatus()},function(){st.textContent="Локальный ключ удалён";refreshStatus()});
+      }else{st.textContent="Ключ удалён";refreshStatus()}
+    };
+  })();
+  // Выезжающий подвал «Версия» и чистый первый видимый раздел без линии сверху
+  (function(){
+    var card=m.querySelector(".mcard.mset"),sh=card&&card.querySelector(".msheet");
+    if(!card||!sh)return;
+    var first=[].filter.call(sh.children,function(x){return x.offsetHeight>0&&!x.classList.contains("vver")})[0];
+    if(first)first.classList.add("sfirst");
+    var f=document.createElement("div");f.className="mfoot";f.innerHTML="<span>Версия</span><b>"+esc(BUILD)+"</b>";
+    card.appendChild(f);card.classList.add("hasfoot");
+    var tm=0,check=function(){
+      var end=sh.scrollTop+sh.clientHeight>=sh.scrollHeight-6;
+      clearTimeout(tm);
+      if(end){tm=setTimeout(function(){f.classList.add("on")},650)}else f.classList.remove("on");
+    };
+    sh.addEventListener("scroll",check,{passive:true});setTimeout(check,350);
+  })();
   hwInfo().then(function(t){var e=$("pst");if(e&&!e.textContent&&!DL_STATE.busy)e.textContent=t});
 };
 (function(){var mdT=null,m=$("modal");m.addEventListener("mousedown",function(e){mdT=e.target});m.addEventListener("click",function(e){if(e.target===m&&(mdT===null||mdT===m))closeOv(m,{reason:"backdrop"});mdT=null})})();
@@ -4114,7 +4771,7 @@ renderNav();
   if("serviceWorker" in navigator){
     // страница берётся из сети, когда она есть; если новая версия пришла, пока дневник открыт, читатель нажимает «Обновить»,
     // а на экране входа обновление применяется само
-    var MYV="dnevniki-"+"06.12.2026 02:45".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
+    var MYV="dnevniki-"+"11.12.2026 23:12".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
     var reload=function(){try{if(window.__beforeUpdate)window.__beforeUpdate()}catch(e){}location.reload()};
     var offer=function(){
       var lk=document.getElementById("lock"),inp=lk&&lk.querySelector("input");
