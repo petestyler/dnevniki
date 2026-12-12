@@ -1092,7 +1092,7 @@ var _nd=safeLS(function(){return JSON.parse(localStorage.getItem("dn_new")||"{}"
 if(!RAW[CURY]&&Object.keys(_nd).some(function(k){return k.slice(0,4)===CURY&&_nd[k]&&_nd[k].t&&_nd[k].t.trim()}))RAW[CURY]=[];
 var YEARS=Object.keys(RAW).sort();
 var $=function(id){return document.getElementById(id)};
-var BUILD="12.12.2026 15:36";
+var BUILD="12.12.2026 15:42";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function norm(s){return s.toLowerCase().replace(/ё/g,"е")}
 function safeLS(f){try{return f()}catch(e){return null}}
@@ -3346,9 +3346,9 @@ function aiRenderMarkdown(raw){
   function registerDate(k){
     if(BYDATE[k]&&!seen[k]){seen[k]=1;mentioned.push({d:BYDATE[k],pos:0})}
   }
-  // Заменяем [[YYYY-MM-DD]] и голые YYYY-MM-DD, если день есть в базе
+  // Заменяем [[YYYY-MM-DD]] (в том числе в обратных кавычках) и голые YYYY-MM-DD, если день есть в базе
   var safe=esc(String(raw||"").replace(/\r\n/g,"\n"));
-  safe=safe.replace(/\[\[(\d{4}-\d{2}-\d{2})\]\]/g,function(_,k){
+  safe=safe.replace(/`?\[\[(\d{4}-\d{2}-\d{2})\]\]`?/g,function(_,k){
     if(!BYDATE[k])return aiFormatDate(k);
     registerDate(k);
     return '<button type="button" class="ai-dchip" data-aid="'+k+'">'+esc(aiFormatDate(k))+'</button>';
@@ -3358,19 +3358,24 @@ function aiRenderMarkdown(raw){
     registerDate(k);
     return pre+'<button type="button" class="ai-dchip" data-aid="'+k+'">'+esc(aiFormatDate(k))+'</button>';
   });
-  // Простое аккуратное форматирование абзацев, списков, цитат и жирного текста
+  // Простое аккуратное форматирование заголовков, абзацев, списков, цитат, жирного и курсива
   safe=safe.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  safe=safe.replace(/(^|[^\wа-яёА-ЯЁ*])\*([^*\n]+)\*(?=$|[^\wа-яёА-ЯЁ*])/g,"$1<em>$2</em>");
   var blocks=safe.split(/\n{2,}/),out=[];
   blocks.forEach(function(b){
-    b=b.trim();if(!b)return;
-    var ls=b.split("\n");
-    if(ls.every(function(l){return /^[-*•]\s+/.test(l.trim())})){
-      out.push("<ul>"+ls.map(function(l){return "<li>"+l.trim().replace(/^[-*•]\s+/,"")+"</li>"}).join("")+"</ul>");
-    }else if(ls.every(function(l){return /^&gt;\s?/.test(l.trim())})){
-      out.push("<blockquote>"+ls.map(function(l){return l.trim().replace(/^&gt;\s?/,"")}).join("<br>")+"</blockquote>");
-    }else{
-      out.push("<p>"+ls.join("<br>")+"</p>");
-    }
+    b=b.trim();if(!b||/^-{3,}$/.test(b))return;
+    var ls=b.split("\n"),curUl=[];
+    function flushUl(){if(curUl.length){out.push("<ul>"+curUl.join("")+"</ul>");curUl=[]}}
+    ls.forEach(function(l){
+      var t=l.trim();
+      if(!t||/^-{3,}$/.test(t)){flushUl();return}
+      if(/^#{1,4}\s+/.test(t)){flushUl();out.push("<p><strong>"+t.replace(/^#{1,4}\s+/,"")+"</strong></p>");return}
+      if(/^[-*•]\s+/.test(t)){curUl.push("<li>"+t.replace(/^[-*•]\s+/,"")+"</li>");return}
+      flushUl();
+      if(/^&gt;\s?/.test(t)){out.push("<blockquote>"+t.replace(/^&gt;\s?/,"")+"</blockquote>");return}
+      out.push("<p>"+t+"</p>");
+    });
+    flushUl();
   });
   return {html:out.join(""),mentioned:mentioned};
 }
@@ -4883,7 +4888,7 @@ renderNav();
   if("serviceWorker" in navigator){
     // страница берётся из сети, когда она есть; если новая версия пришла, пока дневник открыт, читатель нажимает «Обновить»,
     // а на экране входа обновление применяется само
-    var MYV="dnevniki-"+"12.12.2026 15:36".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
+    var MYV="dnevniki-"+"12.12.2026 15:42".replace(" ","-").replace(/[:.]/g,""),SW=navigator.serviceWorker;
     var reload=function(){try{if(window.__beforeUpdate)window.__beforeUpdate()}catch(e){}location.reload()};
     var offer=function(){
       var lk=document.getElementById("lock"),inp=lk&&lk.querySelector("input");
