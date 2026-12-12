@@ -3346,21 +3346,25 @@ function aiRenderMarkdown(raw){
   function registerDate(k){
     if(BYDATE[k]&&!seen[k]){seen[k]=1;mentioned.push({d:BYDATE[k],pos:0})}
   }
-  // Заменяем [[YYYY-MM-DD]] (в том числе в обратных кавычках) и голые YYYY-MM-DD, если день есть в базе
+  function fmtInline(s){
+    var chips=[];
+    s=s.replace(/`?\[\[(\d{4}-\d{2}-\d{2})\]\]`?/g,function(_,k){
+      if(!BYDATE[k])return esc(aiFormatDate(k));
+      registerDate(k);
+      chips.push('<button type="button" class="ai-dchip" data-aid="'+k+'">'+esc(aiFormatDate(k))+'</button>');
+      return "\x01C"+(chips.length-1)+"\x01";
+    });
+    s=s.replace(/(^|[^\d])(\d{4}-\d{2}-\d{2})(?!\d)/g,function(all,pre,k){
+      if(!BYDATE[k])return all;
+      registerDate(k);
+      chips.push('<button type="button" class="ai-dchip" data-aid="'+k+'">'+esc(aiFormatDate(k))+'</button>');
+      return pre+"\x01C"+(chips.length-1)+"\x01";
+    });
+    s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+    s=s.replace(/(^|[^\wа-яёА-ЯЁ*])\*([^*\n]+)\*(?=$|[^\wа-яёА-ЯЁ*])/g,"$1<em>$2</em>");
+    return s.replace(/\x01C(\d+)\x01/g,function(_,i){return chips[+i]||""});
+  }
   var safe=esc(String(raw||"").replace(/\r\n/g,"\n"));
-  safe=safe.replace(/`?\[\[(\d{4}-\d{2}-\d{2})\]\]`?/g,function(_,k){
-    if(!BYDATE[k])return aiFormatDate(k);
-    registerDate(k);
-    return '<button type="button" class="ai-dchip" data-aid="'+k+'">'+esc(aiFormatDate(k))+'</button>';
-  });
-  safe=safe.replace(/(^|[^"=\d])(\d{4}-\d{2}-\d{2})(?!\d)/g,function(all,pre,k){
-    if(!BYDATE[k])return all;
-    registerDate(k);
-    return pre+'<button type="button" class="ai-dchip" data-aid="'+k+'">'+esc(aiFormatDate(k))+'</button>';
-  });
-  // Простое аккуратное форматирование заголовков, абзацев, списков, цитат, жирного и курсива
-  safe=safe.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
-  safe=safe.replace(/(^|[^\wа-яёА-ЯЁ*])\*([^*\n]+)\*(?=$|[^\wа-яёА-ЯЁ*])/g,"$1<em>$2</em>");
   var blocks=safe.split(/\n{2,}/),out=[];
   blocks.forEach(function(b){
     b=b.trim();if(!b||/^-{3,}$/.test(b))return;
@@ -3369,11 +3373,11 @@ function aiRenderMarkdown(raw){
     ls.forEach(function(l){
       var t=l.trim();
       if(!t||/^-{3,}$/.test(t)){flushUl();return}
-      if(/^#{1,4}\s+/.test(t)){flushUl();out.push("<p><strong>"+t.replace(/^#{1,4}\s+/,"")+"</strong></p>");return}
-      if(/^[-*•]\s+/.test(t)){curUl.push("<li>"+t.replace(/^[-*•]\s+/,"")+"</li>");return}
+      if(/^#{1,4}\s+/.test(t)){flushUl();out.push("<p><strong>"+fmtInline(t.replace(/^#{1,4}\s+/,""))+"</strong></p>");return}
+      if(/^[-*•]\s+/.test(t)){curUl.push("<li>"+fmtInline(t.replace(/^[-*•]\s+/,""))+"</li>");return}
       flushUl();
-      if(/^&gt;\s?/.test(t)){out.push("<blockquote>"+t.replace(/^&gt;\s?/,"")+"</blockquote>");return}
-      out.push("<p>"+t+"</p>");
+      if(/^&gt;\s?/.test(t)){out.push("<blockquote>"+fmtInline(t.replace(/^&gt;\s?/,""))+"</blockquote>");return}
+      out.push("<p>"+fmtInline(t)+"</p>");
     });
     flushUl();
   });
