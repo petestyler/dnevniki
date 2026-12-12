@@ -1,6 +1,6 @@
 {
- "name": "Дневники",
- "short_name": "Дневники",
+ "name": "Mémoir",
+ "short_name": "Mémoir",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
